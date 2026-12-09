@@ -287,6 +287,18 @@ const P={ // producten met verpakkingen (kg)
  sto_tc500:{n:'StoPma TC 500 (PMMA markering, met zand)',m:'StoCretec',pk:[25],u:'blik 25 kg'},
  tf_276:{n:'Triflex Cryl Primer 276',m:'Triflex',pk:null,u:'zie TM-blad'},
  tf_205:{n:'Triflex Cryl Finish 205 (PMMA)',m:'Triflex',pk:[10],u:'10 kg + katalysator'},
+ nelf_sd:{n:'Nelfamar SD Coating (1K alkyd)',m:'Nelf',pk:[1,2.5,5,20],u:'1 / 2,5 / 5 / 20 l',e:'l'},
+ nelf_zg:{n:'Nelfadur Topfinish ZG (2K PU)',m:'Nelf',pk:[1,5],u:'set 1 / 5 l',e:'l'},
+ nelf_pr:{n:'Primer volgens TM-blad Nelf',m:'Nelf',pk:null,u:'zie TM-blad'},
+ pl_ar:{n:'Arturo EP1851 plintenmortel',m:'Arturo',pk:[10],u:'set 10 kg'},
+ pl_ar_h:{n:'Arturo EP6850 hechtlaag plint',m:'Arturo',pk:[0.75],u:'set 0,75 kg'},
+ pl_qw:{n:'Quartzline Coving Mortar White',m:'Quartzline',pk:[10],u:'set 10 kg'},
+ pl_qg:{n:'Quartzline Coving Mortar Grey',m:'Quartzline',pk:[10],u:'set 10 kg'},
+ pl_q_h:{n:'Quartzline Epoxygel (hechtbrug)',m:'Quartzline',pk:null,u:'zie TM-blad'},
+ pl_gt:{n:'Grouttech EP SetMix',m:'Grouttech',pk:null,u:'zie TM-blad'},
+ pl_gt_h:{n:'Grouttech primer volgens TM-blad',m:'Grouttech',pk:null,u:'zie TM-blad'},
+ pl_ny:{n:'Nylo Plint- en reparatiemortel',m:'Nylo',pk:[10],u:'set 10 kg'},
+ pl_ny_h:{n:'Zusex Impregneer (hechtlaag Nylo)',m:'Nylo',pk:null,u:'zie TM-blad'},
  eg_primer:{n:'Voorstrijkmiddel volgens TM-blad egaline',m:'Egaline',pk:null,u:'zie TM-blad'},
  ardex_ep:{n:'ARDEX EP 2000 primer + zand',m:'Ardex',pk:null,u:'zie TM-blad'},
  zand:{n:'Kwartszand 0,3–0,8 mm vuurgedroogd',m:'Zand',pk:[25],u:'zak 25 kg'},
@@ -424,10 +436,17 @@ const SYS=[
   lagen:[{p:'ro_5401',kg:null,naam:'5401WB impregneerprimer (garage verplicht)'},{p:'ro_pega',kg:.167,naam:'Pegakote laag 1 (max 10% verdund)'},{p:'ro_pega',kg:.167,naam:'Pegakote laag 2'}],aflak:null,cert:'TM-blad: alleen binnen. In garages eerst mechanisch voorbehandelen + 5401(WB).'},
  {id:'ny_rc',type:'Epoxy',merk:'Nylo',naam:'Floorcoat RC rolcoating (1 laag)',ond:['beton','cement'],kleuren:null,kl:'Nylo-kleuren',glans:'glans → zijdeglans',
   lagen:[{p:'ny_prwv',kg:null,naam:'Primer Nylo EP Primer WV'},{p:'ny_rc',kg:.5,naam:'Floorcoat RC'}],aflak:null},
- {id:'wz_aqua',type:'Epoxy',wg:true,merk:'Wijzonol',naam:'AQUA Vloercoat 1K (licht belast)',ond:['beton','cement','oude coating'],kleuren:null,kl:'Wijzonol mengkleuren',glans:'mat',
+ {id:'wz_aqua',type:'1K vloerverf',wg:true,merk:'Wijzonol',naam:'AQUA Vloercoat 1K (licht belast)',ond:['beton','cement','oude coating'],kleuren:null,kl:'Wijzonol mengkleuren',glans:'mat',
   lagen:[{p:'wz_aqua',kg:.13,naam:'AQUA Vloercoat laag 1'},{p:'wz_aqua',kg:.13,naam:'AQUA Vloercoat laag 2'}],aflak:null,cert:'1K acrylaat (geen epoxy). Alleen binnen, licht belast.'},
- {id:'sg_aqua',type:'Epoxy',wg:true,merk:'Sigma',naam:'Sigmafloor Aqua Satin 1K (licht belast)',ond:['beton','cement','oude coating'],kleuren:null,kl:'Sigma mengkleuren',glans:'zijdeglans',
+ {id:'sg_aqua',type:'1K vloerverf',wg:true,merk:'Sigma',naam:'Sigmafloor Aqua Satin 1K (licht belast)',ond:['beton','cement','oude coating'],kleuren:null,kl:'Sigma mengkleuren',glans:'zijdeglans',
   lagen:[{p:'sg_aqua',kg:.125,naam:'Impregneren (10% verdund)'},{p:'sg_aqua',kg:.125,naam:'Overlaag'},{p:'sg_aqua',kg:.125,naam:'Eindlaag'}],aflak:null,cert:'1K acrylaat. Alleen binnen. Niet bestand tegen weekmakers uit autobanden: niet voor garage.'},
+ // ---- Nelf ----
+ {id:'nelf_sd',type:'1K vloerverf',k:'1K',merk:'Nelf',naam:'Nelfamar SD Coating 1K (garagevloer, balkon)',ond:['beton','cement'],kleuren:null,kl:'wit + Nelf industriële kleuren',glans:'zijdeglans (laag)',
+  lagen:[{p:'nelf_sd',kg:.167,naam:'SD Coating als grondlaag'},{p:'nelf_sd',kg:.167,naam:'SD Coating voorlaag'},{p:'nelf_sd',kg:.167,naam:'SD Coating eindlaag'}],aflak:null,buiten:'ja',cert:'1K alkyd/zinkfosfaat, weer- en watervast. Nieuw beton eerst schuren. Met antislipkorrels ook voor parkeergarages. Overschilderbaar na ± 12 u.'},
+ {id:'nelf_zg',type:'PU',merk:'Nelf',naam:'Nelfadur Topfinish ZG 2K-PU (galerij, balkon)',ond:['beton','cement'],kleuren:null,kl:'Nelf industriële kleuren',glans:'zijdeglans',
+  lagen:[{p:'nelf_pr',kg:null,naam:'Primer volgens TM-blad'},{p:'nelf_zg',kg:.105,naam:'Topfinish ZG laag 1'},{p:'nelf_zg',kg:.105,naam:'Topfinish ZG laag 2'}],aflak:null,buiten:'ja',cert:'2K PU-acrylaat, weer- en waterbestendig. Zwaar belasten pas na ± 7 dagen.'},
+ {id:'b_nelf',type:'Belijning',buiten:'ja',k:'1K',merk:'Nelf',naam:'Nelfamar SD Coating belijning (1K)',ond:['beton','cement','asfalt'],kleuren:null,kl:'wit + Nelf industriële kleuren',glans:'zijdeglans (laag)',
+  lagen:[{p:'nelf_sd',kg:.167,naam:'SD Coating laag 1'},{p:'nelf_sd',kg:.167,naam:'SD Coating laag 2'}],aflak:null,cert:'± 6 m²/l per laag (80 µm droog). Overschilderbaar na ± 12 u.'},
  // ---- alleen egaliseren / stofbinder ----
  {id:'egal_only',type:'Egaliseren',merk:'Egaline',naam:'Alleen egaliseren',ond:['beton','cement','tegels','anhydriet'],geenKleur:true,glans:'-',lagen:[],aflak:null},
  {id:'sb_proseal',type:'Stofbinder',wg:true,buiten:'ja',merk:'Sika',naam:'Egaline + Sikafloor ProSeal W (stofbinder)',ond:['beton','cement','tegels','anhydriet'],geenKleur:true,glans:'transparant',
@@ -445,7 +464,7 @@ const SYS=[
 ];
 SYS.forEach(s=>{if(s.merk==='SOPREMA'&&s.type==='PMMA')s.buiten='ja';if(['mc_1200','gt_ep','q_epg','q_slep'].includes(s.id))s.buiten='aflak'});
 const ONDERGROND=[['beton','Beton'],['cement','Cementdekvloer'],['oude coating','Oude coating'],['tegels','Tegels'],['pvc','PVC / LVT / linoleum'],['anhydriet','Anhydriet'],['asfalt','Asfalt (belijning)']];
-const TYPES=['Epoxy','PU','PMMA','Cement-PU','Sneldrogend','Vlokken','Egaliseren','Stofbinder','Belijning'];
+const TYPES=['Epoxy','PU','PMMA','Cement-PU','Sneldrogend','Vlokken','1K vloerverf','Egaliseren','Stofbinder','Belijning'];
 const ZONDER_COATING=['Egaliseren','Stofbinder','Belijning'];
 const GEREEDSCHAP={
  roller25:{n:'Anza Titex roller 25 cm (2K)',web:7.87,bron:'Verfwebwinkel, incl. btw'},
@@ -460,6 +479,63 @@ const GEREEDSCHAP={
  mengspiraal:{n:'Mengspiraal',web:null}
 };
 const WEBPRIJS={zand:{p:28.59,bron:'Dabo24, 25 kg, incl. btw'}};
+
+/* ---------- gebruik: 1K/2K, mechanisch, bandenrubber, temperatuur, chemie ----------
+ mech 1=woon/particulier, 2=garage/utiliteit, 3=industrie/heftruck; chem 1=huishoudelijk, 2=wasstraat/natte zone, 3=industrie (zuren, logen, oplosmiddelen)
+ tm: velden die uit het TM-blad komen; de rest is een inschatting op producttype */
+const EIG={
+ uc_mf:{mech:3,chem:3,tmm:[[4,70],[6,80]],tm:['mech','chem','tmax']},
+ uc_ud200:{mech:3,chem:3,tmm:[[6,80],[9,120],[12,130]],tm:['mech','chem','tmax']},
+ sika_pc21:{mech:3,chem:3,tmm:[[6,70]],tm:['mech','chem','tmax']},
+ ff_mf:{mech:2,chem:3,tmm:[[6,60]],tm:['mech','chem','tmax']},
+ mp_cpu:{mech:3,chem:3,tm:['mech']},
+ rm_crete:{mech:3,chem:3,tm:['mech']},
+ mc_1200:{mech:3,chem:2},ar_2500:{mech:3,chem:2},ar_2580:{mech:2,chem:2},q_slep:{mech:3,chem:2},mp_500w:{mech:3,chem:2,tm:['mech']},
+ sika_264:{mech:2,chem:2},ar_3900:{mech:2,chem:2},q_epg:{mech:2,chem:2},q_gwv:{mech:2,chem:1},gt_ep:{mech:2,chem:2},
+ sika_2540:{mech:2,chem:1,tmm:[[9,60]],tm:['tmax']},cap_447:{mech:2,chem:1},cap_442:{mech:2,chem:1,banden:true,tm:['banden']},
+ ro_pega:{mech:2,chem:1,banden:false,tm:['banden'],noot:'Rust-Oleum geeft geen garantie op hechting onder autobanden.'},
+ ny_rc:{mech:2,chem:1,banden:true,tm:['banden']},rm_bs3000:{mech:2,chem:1},
+ einza_pox:{mech:2,chem:1,banden:true,tm:['banden']},einza_bw:{mech:2,chem:1,banden:true,tm:['banden']},einza_pen:{mech:2,chem:1},einza_pvc:{mech:1,chem:1},
+ crafco:{mech:2,chem:1},gt_pu:{mech:2,chem:1},sika_cf:{mech:2,chem:1,tm:['mech']},ar_2050:{mech:2,chem:1},ar_2030:{mech:1,chem:1},ar_2060:{mech:2,chem:1},ar_mistral:{mech:2,chem:1},
+ q_puuv:{mech:2,chem:1},q_d60:{mech:2,chem:1},nelf_zg:{mech:2,chem:2,tm:['chem']},
+ mc_ts:{mech:2,chem:1},ar_pas:{mech:2,chem:1},q_pa:{mech:2,chem:1},mc_vlok:{mech:2,chem:1},ar_pas_vlok:{mech:2,chem:1},q_pa_vlok:{mech:2,chem:1},
+ s_protect:{mech:3,chem:1},s_finish:{mech:2,chem:1},s_struct_fine:{mech:2,chem:1},s_struct:{mech:2,chem:1},
+ wz_aqua:{k:'1K',mech:1,chem:0},sg_aqua:{k:'1K',mech:1,chem:0,banden:false,tm:['banden'],noot:'Niet bestand tegen weekmakers uit autobanden (TM-blad).'},
+ nelf_sd:{k:'1K',mech:2,chem:1,banden:true,tm:['banden']},
+ sb_proseal:{k:'1K'},b_einza:{k:'1K'},b_nelf:{k:'1K'}
+};
+SYS.forEach(s=>{const e=EIG[s.id]||{};s.k=s.k||e.k||'2K';s.mech=e.mech??null;s.chem=e.chem??null;s.banden=e.banden??null;s.tmm=e.tmm||null;s.tm=e.tm||[];s.noot=e.noot||null});
+const GEBRUIK={
+ k:[['2K','2K (of meer componenten)'],['1K','1K (eenvoudig)'],['x','Maakt niet uit']],
+ mech:[[1,'Woonkamer / particulier'],[2,'Garage of utiliteit (auto, winkelwagens)'],[3,'Industrie (heftruck, palletwagen)']],
+ banden:[[true,'Ja'],[false,'Nee']],
+ temp:[[50,'Normaal (tot 50 °C)'],[80,'Warm (tot 80 °C: warm water, warme reiniging)'],[120,'Heet (tot 120 °C: heet water, stoom)']],
+ chem:[[1,'Huishoudelijk (water, olie, benzine morsen)'],[2,'Wasstraat of natte zone (zeep, shampoo, alkalische reinigers)'],[3,'Industrie (zuren, logen, oplosmiddelen)']]
+};
+function tmaxAt(s,mm){if(!s.tmm)return null;let t=null;s.tmm.forEach(([m,c])=>{if(mm>=m-1e-9)t=c});return t}
+function tmaxMax(s){return s.tmm?s.tmm[s.tmm.length-1][1]:null}
+function tempMM(s,temp){if(!s.tmm||!temp||temp<=50)return 0;const x=s.tmm.find(([m,c])=>c>=temp);return x?x[0]:null}
+function gebruikOK(s,q){const w=[];
+ if(ZONDER_COATING.includes(s.type)&&s.type!=='Belijning')return {ok:true,w};
+ if(q.k==='1K'&&s.k!=='1K')return {ok:false};if(q.k==='2K'&&s.k==='1K')return {ok:false};
+ if(s.type==='Belijning')return {ok:true,w};
+ if(q.mech&&s.mech!=null&&s.mech<q.mech)return {ok:false};
+ if(q.banden===true){if(s.banden===false)return {ok:false};if(s.banden==null)w.push('bandenrubber niet vermeld in TM')}
+ if(q.temp>50){const t=tmaxMax(s);if(t==null||t<q.temp)return {ok:false}}
+ if(q.chem&&s.chem!=null&&s.chem<q.chem)return {ok:false};
+ if(q.chem>=2&&!s.tm.includes('chem'))w.push('chemie: check bestendigheidslijst');
+ return {ok:true,w}}
+/* ---------- holle plint ---------- */
+const PLINT=[
+ {id:'pl_ar',m:'Arturo',n:'EP1851 plintenmortel',rho:2.0,h:'pl_ar_h',hkg:.275,ref:'TM: ± 1,5 kg/m bij 6 cm hoog, ± 2,0 kg/m bij 10 cm',tm:'https://nl.arturoflooring.com/fileadmin/MAM/92408/EP1851_Plintenmortel_NL.pdf'},
+ {id:'pl_qw',m:'Quartzline',n:'Coving Mortar White',rho:1.9,h:'pl_q_h',hkg:null,ref:'TM: 1,90 kg/m² per mm; max 25 mm per laag verticaal',tm:'https://www.quartzline.nl/datasheets/download/1608288827_180122%20TDS%20Coving%20Mortar%20V1.1%20Dutch%20SL.pdf'},
+ {id:'pl_qg',m:'Quartzline',n:'Coving Mortar Grey',rho:1.25,h:'pl_q_h',hkg:null,ref:'TM: 1,25 kg/m² per mm',tm:'https://www.quartzline.nl/datasheets/download/1608288805_180122%20TDS%20Coving%20Mortar%20V1.1%20Dutch%20SL.pdf'},
+ {id:'pl_gt',m:'Grouttech',n:'EP SetMix',rho:2.0,aanname:true,h:'pl_gt_h',hkg:null,ref:'Verbruik niet online: gerekend met 2,0 kg/l (aanname), navragen bij Grouttech',tm:'https://www.grouttech.eu/nl/producten/p253-ep-setmix.html'},
+ {id:'pl_ny',m:'Nylo',n:'Plint- en reparatiemortel',rho:2.0,h:'pl_ny_h',hkg:null,ref:'TM: dichtheid 2,00 kg/dm³ (± 10 kg/m² bij 5 mm)',tm:'https://res.cloudinary.com/nelf/image/upload/v1624363767/TM%20bladen/TM%20Nylo/722_nl_nylo_plint_reparatiemortel.pdf'}
+];
+// doorsnede holle plint (cm²): holkeel (1-π/4)·D² + opstand t·H
+function plintCalc(q){const pl=PLINT.find(x=>x.id===q.plM);const L=num(q.plL),H=num(q.plH),D=num(q.plD),t=num(q.plT);if(!pl||!L||!H||D==null||!t)return null;
+ const A=(1-Math.PI/4)*D*D+(t/10)*H;const lit=A*L/10;const kg=lit*pl.rho;const opp=(H+D)/100*L;return {pl,L,H,D,t,A,lit,kg,kgm:kg/L,opp}}
 /* ---------- egaline (BMN-assortiment + Sika) ---------- */
 // bind: cement | gips | hybride ; bel: licht | normaal | zwaar ; coat: [[tot mm, wachttijd tekst, uren]]
 const EGA=[
@@ -511,7 +587,7 @@ function diktePlan(q){
  const r=s?sysRange(s):{fixed:0,v:null,min:0,max:0,def:0};
  const egReq=egNodig(q);
  const egMin=Math.max(1,(eg&&eg.min)||1),egMax=(eg&&eg.max)||50;
- let egMM=0,varMM=r.v?r.v.mm:0;
+ let egMM=0,varMM=r.v?r.v.mm:0;const tMM=s&&r.v?tempMM(s,q.temp):0;if(r.v&&tMM){const nm=clamp(tMM,r.v.min,r.v.max);r.v={...r.v,min:nm,mm:Math.max(r.v.mm,nm)}}if(r.v){r.min=r.fixed+r.v.min;varMM=Math.max(varMM,r.v.min)}
  const alleenEg=s&&(s.type==='Egaliseren'||s.type==='Stofbinder');
  if(egReq){
   if(wens){
@@ -540,7 +616,7 @@ let opslagMat=LS.get('opslagMat',null);
 
 /* ---------- state ---------- */
 const S={tab:'start',view:'home',q:null,proj:null};
-function newQ(){return {step:1,media:[],binnen:null,schuren:true,egal:false,eg:null,egMM:'',dikte:'',sbN:3,lijnM:'',lijnB:'10',egBel:null,egBind:null,ond:null,m2:'',lasL:'',lasB:'',type:null,sys:null,ral:null,afw:'Mat',aflak:2,antislip:false,quad:null,uFte:'',uZzp:'',render:null,fin:null};}
+function newQ(){return {step:1,media:[],k:'x',mech:null,banden:null,temp:50,chem:null,plint:false,plM:'pl_ar',plL:'',plH:'5',plD:'2',plT:'5',binnen:null,schuren:true,egal:false,eg:null,egMM:'',dikte:'',sbN:3,lijnM:'',lijnB:'10',egBel:null,egBind:null,ond:null,m2:'',lasL:'',lasB:'',type:null,sys:null,ral:null,afw:'Mat',aflak:2,antislip:false,quad:null,uFte:'',uZzp:'',render:null,fin:null};}
 
 const $=s=>document.querySelector(s);
 const APP=/eurofloorsApp/.test(navigator.userAgent)||!!window.Native;if(APP)document.documentElement.classList.add('app');
@@ -589,14 +665,14 @@ function renderHome(){
 function startQ(){S.q=newQ();S.view='q';render();window.scrollTo(0,0)}
 function qBack(){if(S.q.step>1){S.q.step--;render()}else{S.view='home';render()}window.scrollTo(0,0)}
 function qNext(){S.q.step++;render();window.scrollTo(0,0)}
-function stepBar(n){return `<div class="step">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
+function stepBar(n){return `<div class="step">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
 function lijnM2(q){const m=num(q.lijnM),b=num(q.lijnB);return m&&b?Math.round(m*b/100*100)/100:null}
 function m2(){const q=S.q;if(q.type==='Belijning')return lijnM2(q);const l=num(q.lasL),b=num(q.lasB);if(l&&b)return Math.round(l*b*10)/10;return num(q.m2)}
 function sysOf(q){return SYS.find(s=>s.id===q.sys)}
 
 function renderQ(){
  const q=S.q;
- let h=topbar(`<button class="back" onclick="qBack()">← Snel m²-prijs</button>`,q.step+'/4')+'<div class="pad">'+stepBar(q.step)+'<div class="qbody">';
+ let h=topbar(`<button class="back" onclick="qBack()">← Snel m²-prijs</button>`,q.step+'/5')+'<div class="pad">'+stepBar(q.step)+'<div class="qbody">';
  if(q.step===1){
   h+=`<h1 style="font-size:21px">Foto's en video</h1><div class="sub">Leg de ruimte vast. De foto's en video's worden bij het project bewaard.</div>
   ${mediaKnoppen("S.q")}
@@ -624,21 +700,35 @@ function renderQ(){
   ${q.egal?'<div class="muted">Egaline minimaal 1 mm (of meer als het TM-blad dat vraagt). Je kiest de egaline bij de volgende stap.</div>':''}
   <label class="fld" style="margin-top:10px"><small>Gewenste totale laagdikte (mm), optioneel</small><input inputmode="decimal" value="${esc(q.dikte)}" placeholder="bijv. 4" onchange="S.q.dikte=this.value;render()"></label>
   ${num(q.dikte)?`<div class="muted">De app verdeelt ${esc(q.dikte)} mm over ${q.egal?'egaline en ':''}het coatingsysteem, op basis van de TM-bladen.</div>`:''}
+  ${renderPlintVraag(q)}
   <button class="cta" id="n2" ${a?'':'disabled'} onclick="qNext()"><span>Verder</span><i>→</i></button>
-  <button class="btn" style="width:100%;margin-top:8px" onclick="S.q.type='Belijning';S.q.sys=null;S.q.egal=false;qNext()">Alleen belijning →</button>`;
+  <button class="btn" style="width:100%;margin-top:8px" onclick="S.q.type='Belijning';S.q.sys=null;S.q.egal=false;S.q.plint=false;S.q.step=4;render();scrollTo(0,0)">Alleen belijning →</button>`;
  }
  if(q.step===3){
+  const ch=(k,v,l)=>`<button class="chip ${JSON.stringify(q[k])===JSON.stringify(v)?'on':''}" onclick='S.q.${k}=${JSON.stringify(v)};render()'>${l}</button>`;
+  h+=`<h1 style="font-size:21px">Gebruik van de vloer</h1><div class="sub">Deze antwoorden bepalen welke systemen passen.</div>
+  <div class="sec"><span>1K of 2K?</span></div><div class="chips">${GEBRUIK.k.map(([v,l])=>ch('k',v,l)).join('')}</div>
+  <div class="sec"><span>Mechanische belasting</span></div><div class="chips">${GEBRUIK.mech.map(([v,l])=>ch('mech',v,l)).join('')}</div>
+  <div class="sec"><span>Weekmakers van bandenrubber?</span></div><div class="muted">Komen er auto's, fietsen of andere rubberbanden op de vloer?</div><div class="chips">${GEBRUIK.banden.map(([v,l])=>ch('banden',v,l)).join('')}</div>
+  <div class="sec"><span>Hoge temperaturen op de vloer?</span></div><div class="chips">${GEBRUIK.temp.map(([v,l])=>ch('temp',v,l)).join('')}</div>
+  ${q.temp>50?'<div class="note">Boven 50 °C blijven alleen systemen over waarvan het TM-blad die temperatuur noemt (cement-PU). De laagdikte gaat zo nodig omhoog.</div>':''}
+  <div class="sec"><span>Chemische belasting</span></div><div class="chips">${GEBRUIK.chem.map(([v,l])=>ch('chem',v,l)).join('')}</div>
+  <button class="cta" ${q.mech&&q.banden!=null&&q.chem?'':'disabled'} onclick="qNext()"><span>Verder</span><i>→</i></button>
+  ${q.mech&&q.banden!=null&&q.chem?'':'<div class="muted" style="margin-top:6px">Beantwoord belasting, bandenrubber en chemie.</div>'}`;
+ }
+ if(q.step===4){
   const buiten=q.binnen==='buiten';
-  const opts=SYS.filter(s=>(s.ond.includes(q.ond)||ZONDER_COATING.includes(s.type)&&s.type!=='Belijning')&&(!q.type||s.type===q.type)&&(q.type||!ZONDER_COATING.includes(s.type))&&(!buiten||s.buiten==='ja'||s.buiten==='aflak'));
+  const opts=SYS.filter(s=>(s.ond.includes(q.ond)||ZONDER_COATING.includes(s.type)&&s.type!=='Belijning')&&(!q.type||s.type===q.type)&&(q.type||!ZONDER_COATING.includes(s.type))&&(!buiten||s.buiten==='ja'||s.buiten==='aflak')&&gebruikOK(s,q).ok);
+  const verborgen=SYS.filter(s=>(s.ond.includes(q.ond))&&(!q.type||s.type===q.type)&&(q.type||!ZONDER_COATING.includes(s.type))&&(!buiten||s.buiten==='ja'||s.buiten==='aflak')&&!gebruikOK(s,q).ok).length;
   const s=sysOf(q);const dp=diktePlan(q);
   const fmm=x=>(Math.round(x*10)/10).toLocaleString('nl-NL');
   h+=`<h1 style="font-size:21px">Systeem en kleur</h1>
-  <div class="muted">${buiten?'Buiten':'Binnen'} · ${esc((ONDERGROND.find(o=>o[0]===q.ond)||[,''])[1])}${num(q.dikte)?' · wens '+esc(q.dikte)+' mm':''}</div>
+  <div class="muted">${q.k!=='x'?q.k+' · ':''}${(GEBRUIK.mech.find(x=>x[0]===q.mech)||[,''])[1].split(' (')[0]}${q.banden?' · bandenrubber':''}${q.temp>50?' · tot '+q.temp+' °C':''}${q.chem>=2?' · '+(q.chem===2?'wasstraat/nat':'industrieel chemisch'):''} · ${buiten?'Buiten':'Binnen'} · ${esc((ONDERGROND.find(o=>o[0]===q.ond)||[,''])[1])}${num(q.dikte)?' · wens '+esc(q.dikte)+' mm':''}</div>
   <div class="sec"><span>Type</span></div><div class="chips">${TYPES.map(t=>`<button class="chip ${q.type===t?'on':''}" onclick="kiesType('${t}')">${t}</button>`).join('')}</div>`;
   if(q.type==='Belijning')h+=`<div class="sec"><span>Belijning</span></div><div class="grid2"><label class="fld"><small>Totale lengte lijnen (m)</small><input inputmode="decimal" value="${esc(q.lijnM)}" onchange="S.q.lijnM=this.value;render()"></label><label class="fld"><small>Lijnbreedte (cm)</small><input inputmode="decimal" value="${esc(q.lijnB)}" onchange="S.q.lijnB=this.value;render()"></label></div>
    <div class="note">${lijnM2(q)?`Rekenen met <b>${lijnM2(q).toLocaleString('nl-NL')} m²</b> lijnoppervlak.`:'Vul de lengte en breedte van de lijnen in.'} Belijning is altijd buitengeschikt.</div>`;
   if(q.type!=='Egaliseren'&&q.type!=='Stofbinder'){
-  h+=`<div class="sec"><span>Merk / systeem</span><span>${opts.length} passend</span></div>
+  h+=`<div class="sec"><span>Merk / systeem</span><span>${opts.length} passend</span></div>${verborgen?`<div class="muted">${verborgen} systeem${verborgen>1?'en':''} verborgen door je antwoorden bij Gebruik.</div>`:''}
   ${opts.length?groepSys(opts,q):`<div class="note">Geen systeem voor deze ondergrond${buiten?' buiten':''} en dit type. Kies een ander type.</div>`}`;}
   if(dp.egReq)h+=renderEgaline(q,dp);
   if(s&&s.type==='Stofbinder')h+=`<div class="sec"><span>Aantal lagen stofbinder</span></div><div class="chips">${[1,2,3].map(n=>`<button class="chip ${q.sbN===n?'on':''}" onclick="S.q.sbN=${n};render()">${n}×</button>`).join('')}</div>${s.cert?`<div class="note">${s.cert}</div>`:''}`;
@@ -654,15 +744,25 @@ function renderQ(){
   h+=`<button class="cta" ${ok?'':'disabled'} onclick="qNext()"><span>Bereken prijs</span><i>→</i></button>
   ${s&&!kleurOK?'<div class="muted" style="margin-top:6px">Kies eerst een kleur.</div>':''}${dp.egReq&&!q.eg?'<div class="muted" style="margin-top:6px">Kies eerst een egaline.</div>':''}${s&&s.type!=='Belijning'&&!(num(q.m2)||(num(q.lasL)&&num(q.lasB)))?'<div class="muted" style="margin-top:6px">Vul bij stap 2 de m² in.</div>':''}`;
  }
- if(q.step===4) h+=renderResult();
+ if(q.step===5) h+=renderResult();
  return h+'</div></div>';
 }
 function sysCard(o,q){const fmm=x=>(Math.round(x*10)/10).toLocaleString('nl-NL');const r=sysRange(o);const t=r.v?`${fmm(r.min)}–${fmm(r.max)} mm`:`± ${fmm(r.def)} mm`;let fit='';const w=num(q.dikte);if(w&&!ZONDER_COATING.includes(o.type)){const rest=q.egal?w-1:w;fit=(rest+0.3>=r.min&&(q.egal||w-0.3<=r.max))?'<span class="pill">past</span>':'<span class="pill miss">te '+(r.max<rest?'dun':'dik')+'</span>'}
-   return `<button class="card" style="${q.sys===o.id?'outline:2.5px solid var(--ink)':''}" onclick="kiesSys('${o.id}')"><div><small>${o.type}${o.wg?' · watergedragen':''}${o.buiten==='ja'?' · ook buiten':o.buiten==='aflak'?' · buiten met PU-aflak':''}</small><b>${o.naam}</b><small>${o.lagen.length+(o.aflak?1:0)} lagen · ${o.glans} · ${t}</small></div>${q.sys===o.id?'<span class="pill k">gekozen</span>':fit}</button>`}
+   return `<button class="card" style="${q.sys===o.id?'outline:2.5px solid var(--ink)':''}" onclick="kiesSys('${o.id}')"><div><small>${o.type}${o.wg?' · watergedragen':''}${o.buiten==='ja'?' · ook buiten':o.buiten==='aflak'?' · buiten met PU-aflak':''}</small><b>${o.naam}</b><small>${o.lagen.length+(o.aflak?1:0)} lagen · ${o.glans} · ${t}${o.k==='1K'?' · 1K':''}${tmaxMax(o)?' · max '+tmaxMax(o)+' °C':''}</small>${(gebruikOK(o,q).w||[]).length||o.noot?`<small style="color:#a15c00">${[...(gebruikOK(o,q).w||[]),o.noot].filter(Boolean).join(' · ')}</small>`:''}</div>${q.sys===o.id?'<span class="pill k">gekozen</span>':fit}</button>`}
 function groepSys(opts,q){const G={};opts.forEach(o=>{(G[o.merk]=G[o.merk]||[]).push(o)});const merken=Object.keys(G).sort((a,b)=>a.localeCompare(b,'nl'));q.openM=q.openM||[];
  return merken.map(m=>{const L=G[m],gek=L.some(o=>o.id===q.sys),open=merken.length===1||gek||q.openM.includes(m);const types=[...new Set(L.map(o=>o.type))].join(' · ');
   return `<details class="grp" ${open?'open':''} ontoggle="tglM(this,'${m.replace(/'/g,"\\'")}')"><summary><div><b>${esc(m)}</b><small>${L.length} systeem${L.length>1?'en':''} · ${esc(types)}</small></div>${gek?'<span class="pill k">gekozen</span>':''}<i class="chev">⌄</i></summary><div class="grpin">${L.map(o=>sysCard(o,q)).join('')}</div></details>`}).join('')}
 function tglM(el,m){const q=S.q;q.openM=q.openM||[];const i=q.openM.indexOf(m);if(el.open&&i<0)q.openM.push(m);if(!el.open&&i>=0)q.openM.splice(i,1)}
+function renderPlintVraag(q){const pc=plintCalc(q);const fm=x=>(Math.round(x*100)/100).toLocaleString('nl-NL');
+ const omtrek=(num(q.lasL)&&num(q.lasB))?Math.round(2*(num(q.lasL)+num(q.lasB))*10)/10:null;
+ let h=`<div class="sec"><span>3. Holle plint?</span></div><div class="chips"><button class="chip ${q.plint?'on':''}" onclick="S.q.plint=true;if(!S.q.plL&&${omtrek||0})S.q.plL='${omtrek||''}';render()">Ja</button><button class="chip ${!q.plint?'on':''}" onclick="S.q.plint=false;render()">Nee</button></div>`;
+ if(!q.plint)return h;
+ h+=`<div class="muted">Plintmortel van</div><div class="chips">${PLINT.map(p=>`<button class="chip ${q.plM===p.id?'on':''}" onclick="S.q.plM='${p.id}';render()">${p.m} ${p.n.replace('plintenmortel','').replace('Coving Mortar ','')}</button>`).join('')}</div>
+ <div class="grid2"><label class="fld"><small>Strekkende meter</small><input inputmode="decimal" value="${esc(q.plL)}" placeholder="${omtrek?'omtrek '+omtrek:'m'}" onchange="S.q.plL=this.value;render()"></label><label class="fld"><small>Hoogte plint (cm)</small><input inputmode="decimal" value="${esc(q.plH)}" onchange="S.q.plH=this.value;render()"></label></div>
+ <div class="grid2"><label class="fld"><small>Holkeel / uitsteek op vloer (cm)</small><input inputmode="decimal" value="${esc(q.plD)}" onchange="S.q.plD=this.value;render()"></label><label class="fld"><small>Laagdikte opstand (mm)</small><input inputmode="decimal" value="${esc(q.plT)}" onchange="S.q.plT=this.value;render()"></label></div>`;
+ if(pc)h+=`<div class="note"><b>${fm(pc.kg)} kg ${esc(pc.pl.m+' '+pc.pl.n)}</b> voor ${fm(pc.L)} m (± ${fm(pc.kgm)} kg/m, doorsnede ${fm(pc.A)} cm²).<br><small>${esc(pc.pl.ref)}. Berekening: holkeel (1 − π/4) × ${fm(pc.D)}² + opstand ${fm(pc.t/10)} × ${fm(pc.H)} cm, × ${String(pc.pl.rho).replace('.',',')} kg/l.</small></div><div class="doc"><a href="${pc.pl.tm}" target="_blank" rel="noopener"><i>↓</i>TM-blad</a></div>`;
+ else h+=`<div class="muted">Vul strekkende meters, hoogte, holkeel en laagdikte in.</div>`;
+ return h}
 function upd2(){const a=m2();$('#m2res').innerHTML=a?`Rekenen met <b>${a.toLocaleString('nl-NL')} m²</b>`:'Vul m² in of lengte × breedte.';$('#n2').disabled=!a}
 function kiesSys(id){const q=S.q;q.sys=id;const s=sysOf(q);if(s.kleuren&&q.ral&&!s.kleuren.includes(q.ral))q.ral=null;q.afw=s.glans.startsWith('hoog')||s.glans==='glans'?'Glans':s.glans==='zijdeglans'?'Zijdeglans':'Mat';if(aflakVan(s,q)){q.aflak=2;if(aflakVan(s,q).naam.includes('mat'))q.afw='Mat'}else q.aflak=0;if(s.geenKleur)q.ral=null;render()}
 function aflakVan(s,q){if(!s)return null;return q.binnen==='buiten'&&s.aflakBuiten?s.aflakBuiten:s.aflak}
@@ -702,6 +802,7 @@ function lagenVan(q){const s=sysOf(q),dp=diktePlan(q),fm=x=>(Math.round(x*10)/10
  if(q.antislip&&!ZONDER_COATING.includes(s.type)&&!s.lagen.some(l=>l.alleen==='antislip')&&s.id!=='einza_pvc')L=L.concat([{p:'zand',kg:1.5,naam:'Instrooien zand (antislip)'}]);
  if(s.sb)for(let i=0;i<q.sbN;i++)L.push({...s.sb,naam:s.sb.naam+' laag '+(i+1)});
  const af=aflakVan(s,q);if(af)for(let i=0;i<q.aflak;i++)L.push({...af,naam:af.naam+(q.aflak>1?' · laag '+(i+1):''),fase:'aflak'});
+ const pc=q.plint&&!ZONDER_COATING.includes(s.type)?plintCalc(q):null;if(pc){const P2=[{p:pc.pl.id,kg:pc.kg,abs:true,naam:`Holle plint ${fm(pc.L)} m · ${fm(pc.H)} cm hoog · holkeel ${fm(pc.D)} cm`,rol:false,fase:'plint'}];P2.unshift({p:pc.pl.h,kg:pc.pl.hkg==null?null:pc.pl.hkg*pc.opp,abs:true,naam:'Hechtlaag plint',rol:false,fase:'plint'});L=P2.concat(L)}
  if(dp.egReq&&dp.eg){const e=dp.eg;L=[{p:e.primer,kg:null,naam:'Voorstrijken voor egaline',rol:false,fase:'egal'},{p:e.id,kg:e.kgmm?e.kgmm*dp.egMM:null,naam:'Egaline '+fm(dp.egMM)+' mm',rol:false,fase:'egal'}].concat(L)}
  return L}
 function packs(kg,pk){ // praktische combinatie (max 2 maten): weinig overschot én weinig emmers
@@ -717,7 +818,7 @@ function getPrijs(key){const v=prijzen[key];return v==null||v===''?null:+v}
 function kortingVan(merk){const k=num(korting[merk]);return k==null?0:k}
 function bereken(q){
  const a=m2(),L=lagenVan(q),per={};
- L.forEach(l=>{if(l.kg==null){per[l.p]=per[l.p]||{kg:null,lagen:[]};per[l.p].onbekend=true;per[l.p].lagen.push(l.naam);return}per[l.p]=per[l.p]||{kg:0,lagen:[]};per[l.p].kg+=l.kg*a;per[l.p].lagen.push(l.naam)});
+ L.forEach(l=>{if(l.kg==null){per[l.p]=per[l.p]||{kg:null,lagen:[]};per[l.p].onbekend=true;per[l.p].lagen.push(l.naam);return}per[l.p]=per[l.p]||{kg:0,lagen:[]};per[l.p].kg+=l.abs?l.kg:l.kg*a;per[l.p].lagen.push(l.naam)});
  const mat=[];let matK=0,mis=[];
  Object.entries(per).forEach(([pid,v])=>{const pr=P[pid];const pk=v.onbekend?null:packs(v.kg,pr.pk);let kost=null;
   if(pk){kost=0;for(const[sz,n]of Object.entries(pk.cnt)){const p=getPrijs(prijsKey(pid,sz));if(p==null){kost=null;break}kost+=p*n*(1-kortingVan(pr.m)/100)}}
@@ -743,6 +844,7 @@ function bereken(q){
 function renderOpbouw(q,r){const s=sysOf(q),dp=diktePlan(q),fm=x=>(Math.round(x*10)/10).toLocaleString('nl-NL');let n=0;const st=[];
  if(q.schuren)st.push(['Schuren','Diamantschuren en stofzuigen']);
  const eg=r.L.filter(l=>l.fase==='egal');if(eg.length){const w=egWacht(dp.eg,dp.egMM);st.push(['Egaliseren',eg.map(l=>l.naam).join(' + ')+(w?` · <b>wachttijd voor coaten: ${w[1]}</b>`:' · droogtijd: zie TM-blad')])}
+ const pl=r.L.filter(l=>l.fase==='plint');if(pl.length){const pc=plintCalc(q);st.push(['Holle plint',pl.map(l=>l.naam).join(' + ')+(pc?` · ± ${(Math.round(pc.kgm*100)/100).toLocaleString('nl-NL')} kg/m · ${esc(pc.pl.ref)}`:'')])}
  const co=r.L.filter(l=>!l.fase||l.fase==='giet');if(co.length)st.push([s.type==='Stofbinder'?'Stofbinder':s.type==='Belijning'?'Belijning':'Primer en coating',co.map(l=>l.naam).join(' → ')]);
  const af=r.L.filter(l=>l.fase==='aflak');if(af.length)st.push(['Aflakken',af.map(l=>l.naam).join(' → ')]);
  return `<h2>Opbouw${dp.tot&&s.type!=='Belijning'?' · ± '+fm(dp.tot)+' mm':''}</h2>`+st.map(([t,d])=>`<div class="ln" style="display:block;margin:6px 0"><b>${++n}. ${t}</b><br><small>${d}</small></div>`).join('')+(dp.warn.length?`<div class="note">${dp.warn.join('<br>')}</div>`:'')}
@@ -772,7 +874,7 @@ function afterRender(){
  const q=S.q;
  hydrateMedia();
  if(S.tab==='projecten'&&S.view==='proj')geoForStreet();
- if(S.tab==='start'&&S.view==='q'&&q&&q.step===4){if(S._kp!=null&&S._kp!==LASTPRICE)countUp($('#kp'),S._kp);LASTPRICE=S._kp}else LASTPRICE=null;
+ if(S.tab==='start'&&S.view==='q'&&q&&q.step===5){if(S._kp!=null&&S._kp!==LASTPRICE)countUp($('#kp'),S._kp);LASTPRICE=S._kp}else LASTPRICE=null;
 }
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
 function fitSize(img,max=1200){const s=Math.min(1,max/Math.max(img.width,img.height));return[Math.round(img.width*s),Math.round(img.height*s)]}
