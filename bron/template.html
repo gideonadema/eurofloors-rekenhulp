@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b">
+<title>eurofloors · Vloercoating rekenhulp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8e8e8;--ink:#0b0b0b;--geel:#fff96e;--blauw:#a9cde2;--wit:#fff;--grijs:#cfcfcf;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+#app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:110px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 20px 6px;position:sticky;top:0;background:var(--bg);z-index:20}
+.lg{display:flex;align-items:center;gap:8px;font:500 16px Manrope}
+.lg svg{height:12px}
+.back{background:none;border:0;padding:0;font:500 15px Manrope;cursor:pointer;display:flex;gap:6px;align-items:center}
+.stepno{font:500 12px var(--mono)}
+.pad{padding:0 20px}
+h1{font:400 26px/1.15 var(--mono);text-transform:uppercase;margin:12px 0 4px;letter-spacing:.01em}
+h2{font:400 19px/1.2 var(--mono);text-transform:uppercase;margin:18px 0 8px}
+.sub{color:#444;font-size:14px}
+.big{display:block;width:100%;text-align:left;border:0;border-radius:26px;padding:20px;margin-top:14px;position:relative;min-height:140px;cursor:pointer}
+.big.y{background:var(--geel)}.big.k{background:var(--ink);color:#fff}
+.big b{font:400 23px/1.1 var(--mono);text-transform:uppercase;display:block;margin-top:28px}
+.big small{display:block;font-size:13px;opacity:.8;margin-top:4px;max-width:80%}
+.big .ar{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px}
+.big.y .ar{background:var(--ink);color:var(--geel)}.big.k .ar{background:var(--geel);color:var(--ink)}
+.tg{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.sec{font:500 11px var(--mono);text-transform:uppercase;margin:20px 0 8px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:center;cursor:pointer;border:0;width:100%;text-align:left}
+.card b{font:400 14px var(--mono);text-transform:uppercase;display:block}
+.card small{color:#555;font-size:12px;display:block}
+.pill{margin-left:auto;font:600 11px Manrope;border-radius:999px;padding:3px 10px;background:var(--blauw);white-space:nowrap}
+.pill.y{background:var(--geel)}.pill.k{background:var(--ink);color:#fff}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(536px,calc(100% - 24px));background:var(--ink);border-radius:28px;display:flex;justify-content:space-around;padding:10px 6px;color:#fff;z-index:50}
+.nav button{background:none;border:0;color:#fff;opacity:.5;font:600 11px Manrope;cursor:pointer;padding:2px 10px}
+.nav button.on{opacity:1;color:var(--geel)}
+.nav i{display:block;width:18px;height:18px;margin:0 auto 3px;border:1.7px solid currentColor;border-radius:5px}
+.step{display:flex;gap:4px;margin:6px 0 4px}.step i{flex:1;height:4px;border-radius:3px;background:var(--grijs)}.step i.on{background:var(--ink)}
+.fld{background:#fff;border-radius:16px;padding:10px 14px;margin-bottom:8px;display:block}
+.fld small{display:block;font:500 10px var(--mono);text-transform:uppercase;color:#666;margin-bottom:2px}
+.fld input,.fld select,.fld textarea{border:0;outline:0;background:transparent;width:100%;font:600 16px Manrope;padding:0}
+.fld.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.4px solid var(--ink);border-radius:999px;padding:7px 14px;font:600 13px Manrope;background:transparent;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.cta{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:9px 10px 9px 22px;font:500 13.5px var(--mono);text-transform:uppercase;cursor:pointer;margin-top:18px}
+.cta i{width:40px;height:40px;border-radius:50%;background:var(--geel);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:18px}
+.cta:disabled{opacity:.35;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.4px solid var(--ink);background:transparent;border-radius:999px;padding:8px 14px;font:500 12px var(--mono);text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.k{background:var(--ink);color:#fff}.btn.y{background:var(--geel);border-color:var(--geel)}.btn.w{background:#25d366;border-color:#25d366}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{background:var(--geel);border-radius:14px;padding:10px 12px;font-size:13px;margin:10px 0}
+.info{background:var(--blauw);border-radius:14px;padding:10px 12px;font-size:13px;margin:10px 0}
+.tile{background:#fff;border-radius:20px;padding:16px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:0;text-align:left;position:relative;overflow:hidden}
+.tile b{font:400 15px var(--mono);text-transform:uppercase}
+.tile .dot{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:16px}
+.tile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.thumbs img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:2px solid transparent;cursor:pointer;flex:none}
+.thumbs img.on{border-color:var(--ink)}
+.sw{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.sw button{border:1px solid #0002;border-radius:10px;aspect-ratio:1;cursor:pointer;padding:0;position:relative}
+.sw button.on{outline:2.5px solid var(--ink);outline-offset:2px}
+.sw span{display:block;font:500 9px var(--mono);text-align:center;margin-top:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:16px;overflow:hidden}
+.tbl td,.tbl th{padding:9px 10px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.tbl th{font:500 10px var(--mono);text-transform:uppercase;color:#555;background:#f6f6f6}
+.tbl td.r,.tbl th.r{text-align:right;white-space:nowrap}
+.tbl small{color:#666;display:block;font-size:11.5px}
+.tot{background:var(--blauw);border-radius:22px;padding:16px 18px;margin-top:12px}
+.tot small{font:500 10.5px var(--mono);text-transform:uppercase;display:block}
+.tot .p{font:400 34px/1.05 var(--mono)}
+.tot .ln{display:flex;justify-content:space-between;font-size:13.5px;border-top:1px solid #0001;padding:5px 0}
+.ba{position:relative;border-radius:22px;overflow:hidden;background:#222;touch-action:none;user-select:none}
+.ba canvas{display:block;width:100%;height:auto}
+.ba .after{position:absolute;inset:0;overflow:hidden}
+.ba .after canvas{position:absolute;left:0;top:0}
+.ba .hdl{position:absolute;top:0;bottom:0;width:3px;background:#fff;transform:translateX(-50%);pointer-events:none}
+.ba .knob{position:absolute;top:50%;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;transform:translate(-50%,-50%);font:600 14px Manrope;box-shadow:0 4px 14px #0005;pointer-events:none}
+.lbl{position:absolute;top:12px;font:500 10.5px var(--mono);text-transform:uppercase;border-radius:999px;padding:5px 10px;pointer-events:none}
+.lbl.a{left:12px;background:#000a;color:#fff}.lbl.b{right:12px;background:var(--geel)}
+.mark{position:relative;border-radius:18px;overflow:hidden;touch-action:none}
+.mark canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.fin{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.fin button{border:2px solid transparent;border-radius:14px;padding:10px 4px;background:#fff;font:500 11px var(--mono);text-transform:uppercase;cursor:pointer}
+.fin button.on{border-color:var(--ink)}
+.prow{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:9px 12px;margin-bottom:6px}
+.prow small{display:block;color:#666;font-size:11.5px}
+.prow input{width:100%;border:1px solid var(--grijs);border-radius:10px;padding:6px 8px;text-align:right;background:#fafafa}
+.miss{color:#a33;font-weight:600}
+.doc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.doc a{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:5px 11px 5px 5px;font:600 11.5px Manrope;text-decoration:none}
+.doc a i{width:20px;height:20px;border-radius:50%;background:var(--geel);display:grid;place-items:center;font-style:normal;font-size:10px}
+.search{width:100%;background:#fff;border:0;border-radius:999px;padding:11px 16px;margin-bottom:10px;outline:0}
+details.brand{background:#fff;border-radius:18px;margin-bottom:8px;padding:2px 14px}
+details.brand summary{cursor:pointer;padding:12px 0;font:400 14px var(--mono);text-transform:uppercase;display:flex;justify-content:space-between;list-style:none}
+details.brand summary::-webkit-details-marker{display:none}
+.prod{border-top:1px solid #eee;padding:10px 0}
+.prod b{font-weight:700;font-size:14px}.prod small{color:#666}
+#welkom{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .35s}
+#welkom svg{height:44px;color:var(--geel)}
+#welkom .nm{font:400 clamp(32px,6vw,52px) var(--mono);text-transform:uppercase;margin-top:20px;letter-spacing:.02em}
+#welkom .tl{font-size:15px;opacity:.7;margin-top:6px}
+#welkom button{margin-top:36px;display:inline-flex;align-items:center;gap:10px;border:1.4px solid #fff6;background:transparent;color:#fff;border-radius:999px;padding:7px 8px 7px 18px;font:500 12px var(--mono);text-transform:uppercase;cursor:pointer}
+#welkom button i{width:28px;height:28px;border-radius:50%;background:var(--geel);color:var(--ink);display:grid;place-items:center;font-style:normal}
+.hide{display:none!important}
+.muted{color:#666;font-size:12.5px}
+.foot{font-size:11.5px;color:#666;margin-top:18px}
+@media print{.nav,.top,.noprint,#welkom{display:none!important}#app{padding:0;max-width:none}.tbl{font-size:12px}body{background:#fff}.printonly{display:block!important}}
+.printonly{display:none}
+</style>
+</head>
+<body>
+<div id="welkom" class="hide">
+  <svg viewBox="0 0 5 3"><g fill="currentColor"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="0" width="1" height="2"/><rect x="3" y="1" width="2" height="1"/></g></svg>
+  <div class="nm">eurofloors</div>
+  <div class="tl">Vloercoating rekenhulp</div>
+  <button id="verder">Klik verder <i>→</i></button>
+</div>
+<div id="app"></div>
+<nav class="nav noprint" id="nav"></nav>
+<script>
+const KENNIS=/*KENNIS*/;
+const LOGO='<svg viewBox="0 0 5 3"><g fill="currentColor"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="0" width="1" height="2"/><rect x="3" y="1" width="2" height="1"/></g></svg>';
+
+/* ---------- RAL (benadering op scherm) ---------- */
+const RAL={1000:'#CDBA88',1001:'#D0B084',1002:'#D2AA6D',1013:'#E3D9C6',1014:'#DDC49A',1015:'#E6D2B5',1018:'#FACA30',1019:'#A48F7A',1023:'#F7B500',3000:'#A72920',3002:'#9B2321',3009:'#6D342D',3020:'#C1121C',5007:'#3E5F8A',5010:'#13447C',5011:'#232C3F',5014:'#637D96',5015:'#2874B2',5019:'#1A5784',5024:'#6093AC',6010:'#4D6F39',6011:'#6C7C59',6024:'#008754',6027:'#81C0BB',7000:'#7E8B92',7001:'#8F999F',7002:'#817F68',7003:'#7A7B6D',7004:'#9EA0A1',7005:'#6B716F',7006:'#756F61',7011:'#5D6970',7012:'#4E5754',7015:'#51565C',7016:'#383E42',7021:'#2F3234',7022:'#4B4D46',7023:'#808076',7024:'#45494E',7026:'#374345',7030:'#939388',7031:'#5D6970',7032:'#B9B9A8',7034:'#8F8B66',7035:'#CBD0CC',7036:'#9A9697',7037:'#7A7B7A',7038:'#B0B0A9',7039:'#6B6665',7040:'#9DA3A6',7042:'#8D948D',7043:'#4E5452',7044:'#BDBDB2',7045:'#91969A',7046:'#82898F',7047:'#CFD0CF',9001:'#E9E0D2',9002:'#D7D5CB',9003:'#ECECE7',9005:'#0A0A0A',9010:'#F1ECE1',9016:'#F1F0EA',9017:'#1E1E20'};
+const CRAFCO_RAL=[1000,1001,1002,1013,1014,1019,3002,3009,5010,5011,5014,5015,5019,5024,6010,6011,7000,7001,7002,7003,7004,7005,7006,7011,7012,7015,7016,7021,7022,7023,7024,7026,7030,7031,7032,7034,7035,7036,7037,7038,7039,7040,7042,7043,7044,7045,7046,7047,9001,9002,9005,9010,9016,9017];
+const ALLE_RAL=Object.keys(RAL).map(Number);
+
+/* ---------- Systemen (verbruik uit TM-bladen, zie Kennis) ---------- */
+// laag: {p:productId, kg: kg/m2, naam, rol:'primer'|'tussen'|'top'|'giet'|'aflak'|'zand', alleen:'antislip'|'glad'}
+const P={ // producten met verpakkingen (kg)
+ crafco_up:{n:'Sikkens Crafco UP',m:'Sikkens Crafco',pk:[5.5,22],u:'set 5 l (5,5 kg) / 20 l (22 kg)'},
+ crafco_qf:{n:'Sikkens Crafco QF Pur NC',m:'Sikkens Crafco',pk:[7,28],u:'set 5 l (7 kg) / 20 l (28 kg)'},
+ mc_1200vk:{n:'MC-DUR 1200 VK',m:'MC-Bauchemie',pk:[5,10,30],u:'5 / 10 / 30 kg'},
+ mc_1200:{n:'MC-DUR 1200',m:'MC-Bauchemie',pk:[10,30],u:'10 / 30 kg'},
+ mc_ts:{n:'MC-DUR TopSpeed',m:'MC-Bauchemie',pk:[10,20],u:'10 / 20 kg'},
+ mc_tst:{n:'MC-DUR TopSpeed T (sealer glans)',m:'MC-Bauchemie',pk:[10],u:'10 kg'},
+ mc_2095m:{n:'MC-DUR 2095 M (PU-aflak mat)',m:'MC-Bauchemie',pk:[10,20],u:'10 / 20 kg'},
+ gt_mu:{n:'Grouttech EP MultiUse',m:'Grouttech',pk:null,u:'zie TM-blad'},
+ gt_mtc:{n:'Grouttech EP MultiTop Coating',m:'Grouttech',pk:[10,30],u:'10 / 30 kg'},
+ gt_lc40:{n:'Grouttech PU LevelCoat 40 NV',m:'Grouttech',pk:[12.5,24],u:'set 12,5 / 24 kg'},
+ gt_fwe:{n:'Grouttech PU Finish WE (mat)',m:'Grouttech',pk:null,u:'set 5 l / 10 l'},
+ sika_150:{n:'Sikafloor-150/151 primer',m:'Sika',pk:[10,25],u:'10 / 25 kg'},
+ sika_264:{n:'Sikafloor-264 Plus',m:'Sika',pk:[10,25],u:'10 / 25 kg'},
+ sika_3300:{n:'Sikafloor-3300',m:'Sika',pk:null,u:'zie TM-blad'},
+ sika_305:{n:'Sikafloor-305 W (seal mat)',m:'Sika',pk:null,u:'zie TM-blad'},
+ einza_lps:{n:'Einza LawiPur Satinsiegel',m:'Einza',pk:null,u:'zie TM-blad'},
+ zand:{n:'Kwartszand 0,3–0,8 mm vuurgedroogd',m:'Zand',pk:[25],u:'zak 25 kg'},
+ chips:{n:'MC-Dekorchips (vlokken)',m:'MC-Bauchemie',pk:null,u:'zie TM-blad'}
+};
+const SYS=[
+ {id:'crafco',type:'PU',merk:'Sikkens Crafco',naam:'UP + QF Pur NC',ond:['beton','cement'],kleuren:CRAFCO_RAL,kl:'54 RAL + 7 ACC (TM 19-06-2025)',glans:'hoogglans',
+  lagen:[{p:'crafco_up',kg:.35,naam:'Primer Crafco UP'},{p:'crafco_qf',kg:.5,naam:'QF Pur NC laag 1'},{p:'zand',kg:1.75,naam:'Instrooien zand (vol en zat)',alleen:'antislip'},{p:'crafco_qf',kg:.5,naam:'QF Pur NC toplaag'}],
+  aflak:null,cert:'QF Pur NC vereist een Crafco-certificaat.'},
+ {id:'mc_ts',type:'Sneldrogend',merk:'MC-Bauchemie',naam:'TopSpeed (1 dag klaar)',ond:['beton','cement','oude coating'],kleuren:null,kl:'kleur volgens TM / op aanvraag',glans:'glans',
+  lagen:[{p:'mc_1200vk',kg:.30,naam:'Primer MC-DUR 1200 VK'},{p:'mc_ts',kg:.30,naam:'TopSpeed laag 1'},{p:'mc_ts',kg:.30,naam:'TopSpeed laag 2',alleen:'glad'},{p:'mc_ts',kg:.55,naam:'TopSpeed toplaag + zand',alleen:'antislip'},{p:'zand',kg:1.5,naam:'Instrooien zand 0,3–0,8',alleen:'antislip'}],
+  aflak:{p:'mc_2095m',kg:.15,naam:'Aflak MC-DUR 2095 M (mat)'}},
+ {id:'mc_1200',type:'Epoxy',merk:'MC-Bauchemie',naam:'MC-DUR 1200 gietvloer 1 mm',ond:['beton','cement'],kleuren:null,kl:'kleur volgens TM / op aanvraag',glans:'glans',
+  lagen:[{p:'mc_1200vk',kg:.30,naam:'Primer MC-DUR 1200 VK'},{p:'mc_1200',kg:1.4,naam:'MC-DUR 1200 (1 mm, gevuld)'},{p:'zand',kg:5.5,naam:'Instrooien zand (antislip)',alleen:'antislip'}],
+  aflak:{p:'mc_2095m',kg:.15,naam:'Aflak MC-DUR 2095 M (mat)'}},
+ {id:'mc_vlok',type:'Vlokken',merk:'MC-Bauchemie',naam:'TopSpeed + Dekorchips',ond:['beton','cement'],kleuren:null,kl:'grondkleur + vlokkenmix op aanvraag',glans:'glans',
+  lagen:[{p:'mc_1200vk',kg:.30,naam:'Primer MC-DUR 1200 VK'},{p:'mc_ts',kg:.30,naam:'TopSpeed grondlaag'},{p:'chips',kg:null,naam:'Dekorchips vol instrooien'},{p:'mc_tst',kg:.40,naam:'Sealer TopSpeed T'}],
+  aflak:null},
+ {id:'gt_ep',type:'Epoxy',merk:'Grouttech',naam:'EP MultiTop rolcoating',ond:['beton','cement','oude coating','tegels'],kleuren:ALLE_RAL,kl:'alle RAL en veel NCS',glans:'zijdeglans',
+  lagen:[{p:'gt_mu',kg:.35,naam:'Primer EP MultiUse'},{p:'gt_mtc',kg:.30,naam:'MultiTop Coating laag 1',alleen:'glad'},{p:'gt_mtc',kg:.30,naam:'MultiTop Coating laag 2',alleen:'glad'},{p:'gt_mtc',kg:.50,naam:'MultiTop Coating laag 1',alleen:'antislip'},{p:'zand',kg:1.5,naam:'Instrooien zand',alleen:'antislip'},{p:'gt_mtc',kg:.55,naam:'MultiTop Coating laag 2',alleen:'antislip'}],
+  aflak:{p:'gt_fwe',kg:.125,naam:'Aflak PU Finish WE (mat)'}},
+ {id:'gt_pu',type:'PU',merk:'Grouttech',naam:'PU LevelCoat 40 NV gietvloer 2 mm',ond:['beton','cement'],kleuren:ALLE_RAL,kl:'alle RAL en veel NCS',glans:'mat (met aflak)',
+  lagen:[{p:'gt_mu',kg:.35,naam:'Primer EP MultiUse (gesloten)'},{p:'zand',kg:.3,naam:'Licht instrooien kwarts 0,2–0,6'},{p:'gt_lc40',kg:3.1,naam:'LevelCoat 40 NV (2 mm)'}],
+  aflak:{p:'gt_fwe',kg:.125,naam:'Aflak PU Finish WE (verplicht)'},aflakVerplicht:true},
+ {id:'sika_cf',type:'PU',merk:'Sika',naam:'Comfortfloor PS-23 (2 mm)',ond:['beton','cement'],kleuren:null,kl:'72 Sika-kleuren (kleurkaart)',glans:'mat',
+  lagen:[{p:'sika_150',kg:.4,naam:'Primer Sikafloor-150/151'},{p:'sika_3300',kg:2.7,naam:'Gietlaag Sikafloor-3300 (2 mm)'}],
+  aflak:{p:'sika_305',kg:.14,naam:'Seal Sikafloor-305 W'}},
+ {id:'sika_264',type:'Epoxy',merk:'Sika',naam:'Sikafloor-264 rolcoating',ond:['beton','cement'],kleuren:[1001,1018,3009,5007,6027,7012,7030,7038,7046,9003],kl:'10 standaard RAL, overige op aanvraag',glans:'glans',
+  lagen:[{p:'sika_150',kg:.4,naam:'Primer Sikafloor-150/151'},{p:'sika_264',kg:.35,naam:'Sikafloor-264 laag 1'},{p:'sika_264',kg:.35,naam:'Sikafloor-264 laag 2'}],
+  aflak:null},
+ {id:'einza_pvc',type:'PU',merk:'Einza',naam:'LawiPur Satinsiegel op PVC/LVT',ond:['pvc'],kleuren:null,kl:'transparant',glans:'zijdeglans',transparant:true,
+  lagen:[{p:'einza_lps',kg:.15,naam:'LawiPur Satinsiegel laag 1'},{p:'einza_lps',kg:.15,naam:'LawiPur Satinsiegel laag 2'}],
+  aflak:null}
+];
+const ONDERGROND=[['beton','Beton'],['cement','Cementdekvloer'],['oude coating','Oude coating'],['tegels','Tegels'],['pvc','PVC / LVT / linoleum'],['anhydriet','Anhydriet']];
+const TYPES=['Epoxy','PU','Sneldrogend','Vlokken'];
+const GEREEDSCHAP={
+ roller25:{n:'Anza Titex roller 25 cm (2K)',web:7.87,bron:'Verfwebwinkel, incl. btw'},
+ roller10:{n:'Anza Titex roller 10 cm',web:1.91,bron:'Verfwebwinkel, incl. btw'},
+ beugel:{n:'Beugel 25 cm',web:null},
+ prikroller:{n:'Prikroller (ontluchten)',web:null},
+ prikschoen:{n:'Prikschoenen (paar)',web:null},
+ emmer:{n:'Mengemmer 30 l',web:null},
+ handsch:{n:'Nitril handschoenen (100 st)',web:17.00,bron:'NonPaints, incl. btw'},
+ tape:{n:'Afplaktape 36 mm',web:2.66,bron:'NonPaints, incl. btw'},
+ weeg:{n:'Digitale weegschaal',web:null},
+ mengspiraal:{n:'Mengspiraal',web:null}
+};
+const WEBPRIJS={zand:{p:28.59,bron:'Dabo24, 25 kg, incl. btw'}};
+
+/* ---------- opslag ---------- */
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('vl.'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('vl.'+k,JSON.stringify(v))}};
+let prijzen=LS.get('prijzen',{}); // key -> prijs excl btw per verpakking/stuk
+let korting=LS.get('korting',{});
+let uren=LS.get('uren',{fteK:48,fteV:65,zzpK:55,zzpV:65});
+let projecten=LS.get('projecten',[]);
+let opslagMat=LS.get('opslagMat',null);
+
+/* ---------- state ---------- */
+const S={tab:'start',view:'home',q:null,proj:null};
+function newQ(){return {step:1,fotos:[],fi:0,ond:null,m2:'',lasL:'',lasB:'',type:null,sys:null,ral:null,afw:'Mat',aflak:2,antislip:false,quad:null,uFte:'',uZzp:'',render:null,fin:null};}
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=v=>v==null||isNaN(v)?'€ —':'€ '+v.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+
+function nav(){
+ $('#nav').innerHTML=[['start','Start'],['projecten','Projecten'],['prijzen','Prijzen'],['kennis','Kennis']].map(([k,l])=>`<button class="${S.tab==k?'on':''}" onclick="go('${k}')"><i></i>${l}</button>`).join('');
+}
+function go(t){S.tab=t;S.view='home';render();window.scrollTo(0,0)}
+function topbar(left,right=''){return `<div class="top">${left}<span class="stepno">${right}</span></div>`}
+const brandTop=()=>topbar(`<div class="lg">${LOGO}eurofloors</div>`);
+
+function render(){
+ nav();
+ let h='';
+ if(S.tab==='start') h=S.view==='q'?renderQ():renderHome();
+ else if(S.tab==='projecten') h=S.view==='proj'?renderProj():renderProjList();
+ else if(S.tab==='prijzen') h=renderPrijzen();
+ else h=renderKennis();
+ $('#app').innerHTML=h;
+ afterRender();
+}
+
+/* ---------- START ---------- */
+function renderHome(){
+ const rec=projecten.slice(-3).reverse();
+ return brandTop()+`<div class="pad"><h1>Goeiedag</h1><div class="sub">Wat gaan we doen?</div>
+ <button class="big y" onclick="startQ()"><span class="tg">[ 1 minuut ]</span><span class="ar">→</span><b>Snel m²-prijs</b><small>Foto, m², systeem, kleur. Direct een prijs en een voor/na.</small></button>
+ <button class="big k" onclick="nieuwProject()"><span class="tg">[ op locatie ]</span><span class="ar">→</span><b>Volledig project</b><small>Klant, adres, ruimtes, navigatie en offerte.</small></button>
+ ${rec.length?`<div class="sec"><span>Recent</span><span onclick="go('projecten')" style="cursor:pointer">Alles →</span></div>`+rec.map(p=>`<button class="card" onclick="openProj('${p.id}')"><div><b>${esc(p.naam||'Naamloos')}</b><small>${esc([p.plaats,totM2(p)?totM2(p)+' m²':''].filter(Boolean).join(' · '))}</small></div><span class="pill">${esc(p.status||'concept')}</span></button>`).join(''):''}
+ <div class="foot">Prijzen staan leeg tot je ze invult bij Prijzen. Er worden geen prijzen verzonnen.</div></div>`;
+}
+function startQ(){S.q=newQ();S.view='q';render();window.scrollTo(0,0)}
+function qBack(){if(S.q.step>1){S.q.step--;render()}else{S.view='home';render()}window.scrollTo(0,0)}
+function qNext(){S.q.step++;render();window.scrollTo(0,0)}
+function stepBar(n){return `<div class="step">${[1,2,3,4].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}
+function m2(){const q=S.q;const l=num(q.lasL),b=num(q.lasB);if(l&&b)return Math.round(l*b*10)/10;return num(q.m2)}
+function sysOf(q){return SYS.find(s=>s.id===q.sys)}
+
+function renderQ(){
+ const q=S.q;
+ let h=topbar(`<button class="back" onclick="qBack()">← Snel m²-prijs</button>`,q.step+'/4')+'<div class="pad">'+stepBar(q.step);
+ if(q.step===1){
+  h+=`<h1 style="font-size:21px">Fotografeer de vloer</h1><div class="sub">Maak 1 tot 5 foto's. Loop rustig de ruimte rond. De eerste foto gebruiken we voor de voor/na.</div>
+  <div class="grid2" style="margin-top:14px">
+   <label class="tile"><span class="dot" style="background:var(--geel)">◉</span><b>Foto maken</b><input type="file" accept="image/*" capture="environment" onchange="addFotos(this.files)"></label>
+   <label class="tile"><span class="dot" style="background:var(--blauw)">▦</span><b>Uit galerij</b><input type="file" accept="image/*" multiple onchange="addFotos(this.files)"></label>
+  </div>
+  ${q.fotos.length?`<div class="sec"><span>${q.fotos.length} foto${q.fotos.length>1?"'s":''} · tik om de voor/na-foto te kiezen</span></div><div class="thumbs">${q.fotos.map((f,i)=>`<img src="${f}" class="${i===q.fi?'on':''}" onclick="S.q.fi=${i};render()">`).join('')}</div>`:''}
+  <div class="sec"><span>Ondergrond</span></div>
+  <div class="chips">${ONDERGROND.map(([k,l])=>`<button class="chip ${q.ond===k?'on':''}" onclick="S.q.ond='${k}';S.q.sys=null;render()">${l}</button>`).join('')}</div>
+  <div class="info">Automatisch herkennen van de ondergrond en m² uit de foto komt in de app-versie. Nu kies je het zelf.</div>
+  <button class="cta" ${q.ond?'':'disabled'} onclick="qNext()"><span>Verder</span><i>→</i></button>`;
+ }
+ if(q.step===2){
+  const a=m2();
+  h+=`<h1 style="font-size:21px">Hoeveel m²?</h1>
+  ${q.fotos[q.fi]?`<img src="${q.fotos[q.fi]}" style="width:100%;height:170px;object-fit:cover;border-radius:20px;margin-top:6px">`:''}
+  <label class="fld" style="margin-top:10px"><small>Oppervlakte (m²)</small><input inputmode="decimal" value="${esc(q.m2)}" placeholder="bijv. 25" oninput="S.q.m2=this.value;upd2()"></label>
+  <div class="sec"><span>Of meet met de laser</span></div>
+  <div class="grid2"><label class="fld"><small>Lengte (m)</small><input inputmode="decimal" value="${esc(q.lasL)}" oninput="S.q.lasL=this.value;upd2()"></label><label class="fld"><small>Breedte (m)</small><input inputmode="decimal" value="${esc(q.lasB)}" oninput="S.q.lasB=this.value;upd2()"></label></div>
+  <div class="note" id="m2res">${a?`Rekenen met <b>${a.toLocaleString('nl-NL')} m²</b>`:'Vul m² in of lengte × breedte.'}</div>
+  <button class="cta" id="n2" ${a?'':'disabled'} onclick="qNext()"><span>Verder</span><i>→</i></button>`;
+ }
+ if(q.step===3){
+  const opts=SYS.filter(s=>s.ond.includes(q.ond)&&(!q.type||s.type===q.type));
+  const s=sysOf(q);
+  h+=`<h1 style="font-size:21px">Systeem en kleur</h1>
+  <div class="sec"><span>Type</span></div><div class="chips">${TYPES.map(t=>`<button class="chip ${q.type===t?'on':''}" onclick="S.q.type=S.q.type==='${t}'?null:'${t}';S.q.sys=null;render()">${t}</button>`).join('')}</div>
+  <div class="sec"><span>Merk / systeem</span><span>${opts.length} passend</span></div>
+  ${opts.length?opts.map(o=>`<button class="card" style="${q.sys===o.id?'outline:2.5px solid var(--ink)':''}" onclick="kiesSys('${o.id}')"><div><small>${o.merk} · ${o.type}</small><b>${o.naam}</b><small>${o.lagen.length+(o.aflak?1:0)} lagen · ${o.glans}</small></div>${q.sys===o.id?'<span class="pill k">gekozen</span>':''}</button>`).join(''):`<div class="note">Geen systeem voor deze ondergrond en dit type. Kies een ander type.</div>`}
+  ${s?renderKleur(s):''}
+  ${s?`<div class="sec"><span>Afwerking (voor de impressie)</span></div><div class="chips">${['Mat','Zijdeglans','Glans'].map(a=>`<button class="chip ${q.afw===a?'on':''}" onclick="S.q.afw='${a}';render()">${a}</button>`).join('')}</div>
+  <div class="sec"><span>Antislip (zand instrooien)</span></div><div class="chips"><button class="chip ${q.antislip?'on':''}" onclick="S.q.antislip=true;render()">Ja</button><button class="chip ${!q.antislip?'on':''}" onclick="S.q.antislip=false;render()">Nee</button></div>
+  ${s.aflak?`<div class="sec"><span>Aantal keer aflakken</span></div><div class="chips">${(s.aflakVerplicht?[1,2]:[0,1,2]).map(n=>`<button class="chip ${q.aflak===n?'on':''}" onclick="S.q.aflak=${n};render()">${n?n+'×':'Geen'}</button>`).join('')}</div>`:`<div class="muted" style="margin-top:12px">Dit systeem heeft geen aparte aflak (${s.glans}).</div>`}
+  ${s.cert?`<div class="note">${s.cert}</div>`:''}`:''}
+  <button class="cta" ${s&&(q.ral||s.transparant)?'':'disabled'} onclick="qNext()"><span>Maak eindresultaat</span><i>✦</i></button>
+  ${s&&!(q.ral||s.transparant)?'<div class="muted" style="margin-top:6px">Kies eerst een kleur.</div>':''}`;
+ }
+ if(q.step===4) h+=renderResult();
+ return h+'</div>';
+}
+function upd2(){const a=m2();$('#m2res').innerHTML=a?`Rekenen met <b>${a.toLocaleString('nl-NL')} m²</b>`:'Vul m² in of lengte × breedte.';$('#n2').disabled=!a}
+function kiesSys(id){const q=S.q;q.sys=id;const s=sysOf(q);if(s.kleuren&&q.ral&&!s.kleuren.includes(q.ral))q.ral=null;q.afw=s.glans.startsWith('hoog')||s.glans==='glans'?'Glans':s.glans==='zijdeglans'?'Zijdeglans':'Mat';if(s.aflak){q.aflak=2;if(s.aflak.naam.includes('mat'))q.afw='Mat'}else q.aflak=0;render()}
+function renderKleur(s){
+ const q=S.q;
+ if(s.transparant) return `<div class="sec"><span>Kleur</span></div><div class="muted">Transparant: de bestaande vloer blijft zichtbaar.</div>`;
+ const lijst=s.kleuren;
+ const toon=lijst||[];
+ return `<div class="sec"><span>Kleur · ${esc(s.kl)}</span></div>
+ ${lijst?`<div class="sw">${toon.map(r=>`<div><button class="${q.ral===r?'on':''}" style="background:${RAL[r]||'#ccc'}" onclick="S.q.ral=${r};render()" aria-label="RAL ${r}"></button><span>${r}</span></div>`).join('')}</div>`:
+ `<label class="fld row"><div style="flex:1"><small>RAL-kleur (navragen bij leverancier)</small><select onchange="S.q.ral=+this.value||null;render()"><option value="">Kies RAL…</option>${ALLE_RAL.map(r=>`<option value="${r}" ${q.ral===r?'selected':''}>RAL ${r}</option>`).join('')}</select></div>${q.ral?`<span style="width:34px;height:34px;border-radius:10px;background:${RAL[q.ral]}"></span>`:''}</label>
+ <div class="muted">Geen vaste kleurenlijst bekend voor dit systeem. Kleur navragen bij de leverancier.</div>`}
+ ${q.ral?`<div style="margin-top:8px;font-size:13px">Gekozen: <b>RAL ${q.ral}</b> <span class="muted">· kleur op scherm is een benadering</span></div>`:''}`;
+}
+
+/* ---------- berekening ---------- */
+function lagenVan(q){const s=sysOf(q);let L=s.lagen.filter(l=>!l.alleen||(l.alleen==='antislip'?q.antislip:!q.antislip));
+ if(q.antislip&&!s.lagen.some(l=>l.alleen==='antislip')&&s.id!=='einza_pvc')L=L.concat([{p:'zand',kg:1.5,naam:'Instrooien zand (antislip)'}]);
+ if(s.aflak)for(let i=0;i<q.aflak;i++)L.push({...s.aflak,naam:s.aflak.naam+(q.aflak>1?' · laag '+(i+1):'')});
+ return L}
+function packs(kg,pk){ // kleinste combinatie die >= kg dekt (max 2 maten)
+ if(!pk||kg==null)return null;
+ const sizes=[...pk].sort((a,b)=>b-a);let best=null;
+ const big=sizes[0],small=sizes[sizes.length-1];
+ for(let nb=0;nb<=Math.ceil(kg/big)+1;nb++){const rest=kg-nb*big;const ns=rest>0?Math.ceil(rest/small-1e-9):0;const tot=nb*big+ns*small;const cnt={};if(nb)cnt[big]=nb;if(ns)cnt[small]=(cnt[small]||0)+ns;const c={tot,cnt,n:nb+ns};if(!best||c.tot<best.tot-1e-9||(Math.abs(c.tot-best.tot)<1e-9&&c.n<best.n))best=c}
+ return best}
+function prijsKey(pid,size){return pid+'@'+size}
+function getPrijs(key){const v=prijzen[key];return v==null||v===''?null:+v}
+function kortingVan(merk){const k=num(korting[merk]);return k==null?0:k}
+function bereken(q){
+ const a=m2(),L=lagenVan(q),per={};
+ L.forEach(l=>{if(l.kg==null){per[l.p]=per[l.p]||{kg:null,lagen:[]};per[l.p].onbekend=true;per[l.p].lagen.push(l.naam);return}per[l.p]=per[l.p]||{kg:0,lagen:[]};per[l.p].kg+=l.kg*a;per[l.p].lagen.push(l.naam)});
+ const mat=[];let matK=0,mis=[];
+ Object.entries(per).forEach(([pid,v])=>{const pr=P[pid];const pk=v.onbekend?null:packs(v.kg,pr.pk);let kost=null;
+  if(pk){kost=0;for(const[sz,n]of Object.entries(pk.cnt)){const p=getPrijs(prijsKey(pid,sz));if(p==null){kost=null;break}kost+=p*n*(1-kortingVan(pr.m)/100)}}
+  else if(pr.pk==null&&!v.onbekend){const p=getPrijs(prijsKey(pid,'kg'));kost=p==null?null:p*v.kg*(1-kortingVan(pr.m)/100)}
+  if(kost==null)mis.push(pr.n);else matK+=kost;
+  mat.push({pid,pr,kg:v.kg,pk,kost,lagen:v.lagen,onbekend:v.onbekend})});
+ // benodigdheden
+ const nl=L.filter(l=>l.p!=='zand'&&l.p!=='chips').length, giet=L.some(l=>/giet|1 mm|2 mm/i.test(l.naam)), instrooi=L.some(l=>l.p==='zand'||l.p==='chips');
+ const ben=[['roller25',nl*Math.max(1,Math.ceil(a/45))],['roller10',nl],['beugel',2],['emmer',nl+1],['mengspiraal',1],['weeg',1],['handsch',1],['tape',Math.max(1,Math.ceil(a/25))]];
+ if(giet)ben.push(['prikroller',1]);if(giet||instrooi)ben.push(['prikschoen',1]);
+ let benK=0;const benL=ben.map(([k,n])=>{const p=getPrijs('g.'+k);if(p==null)mis.push(GEREEDSCHAP[k].n);else benK+=p*n;return{k,n,p}});
+ const fte=num(q.uFte)||0,zzp=num(q.uZzp)||0;
+ const arbK=fte*uren.fteK+zzp*uren.zzpK, arbV=fte*uren.fteV+zzp*uren.zzpV;
+ const ops=num(opslagMat);
+ const urenLeeg=!fte&&!zzp;
+ const compleet=!mis.length&&ops!=null&&!urenLeeg;
+ const kostTot=matK+benK+arbK;
+ const verkoopEx=compleet?(matK+benK)*(1+ops/100)+arbV:null;
+ return {a,L,mat,ben:benL,matK,benK,arbK,arbV,mis,ops,urenLeeg,compleet,kostTot,verkoopEx,verkoopIn:verkoopEx==null?null:verkoopEx*1.21};
+}
+
+/* ---------- resultaat ---------- */
+function renderResult(){
+ const q=S.q,s=sysOf(q),r=bereken(q);
+ const titel=`${s.merk} · ${s.naam}`;
+ let h=`<h1 style="font-size:21px">Eindresultaat</h1><div class="sub">${esc(titel)}${q.ral?' · RAL '+q.ral:''} · ${q.afw}${s.aflak?' · '+(q.aflak?q.aflak+'× aflak':'geen aflak'):''}</div>`;
+ if(q.fotos[q.fi]){
+  if(!q.quad){h+=`<div class="sec"><span>Sleep de 4 gele punten naar de hoeken van de vloer</span></div><div class="mark" id="mark"><canvas id="mk"></canvas></div><div class="muted" style="margin-top:6px">Alleen het gele vlak wordt aangepast. Muren, deur en spullen blijven hetzelfde.</div><button class="cta" onclick="gebruikVlak()"><span>Gebruik dit vlak</span><i>✦</i></button>`}
+  else{h+=`<div class="ba" id="ba" style="margin-top:10px"><canvas id="cv0"></canvas><div class="after" id="aft"><canvas id="cv1"></canvas></div><div class="hdl" id="hdl"></div><div class="knob" id="knob">⇆</div><span class="lbl a">Voor</span><span class="lbl b">Na · impressie</span></div>
+  <div class="fin">${['Mat','Zijdeglans','Glans'].map(a=>`<button class="${q.afw===a?'on':''}" onclick="S.q.afw='${a}';render()">${a}</button>`).join('')}</div>
+  <div class="fin" style="grid-template-columns:1fr 1fr"><button class="${q.vlok?'on':''}" onclick="S.q.vlok=!S.q.vlok;render()">Vlokken ${q.vlok?'aan':'uit'}</button><button onclick="S.q.quad=null;render()">Vlak aanpassen</button></div>
+  <div class="btns"><button class="btn k" onclick="deelBeeld()">Deel voor/na</button><button class="btn" onclick="downloadBeeld()">Download foto</button></div>
+  <div class="muted" style="margin-top:6px">Impressie. De echte kleur kan afwijken: laat een kleurstaal zien.</div>`}
+ } else h+=`<div class="info">Geen foto toegevoegd, dus geen voor/na. Ga terug naar stap 1 om een foto te maken.</div>`;
+ h+=`<h2>Materiaal · ${r.a.toLocaleString('nl-NL')} m²</h2><table class="tbl"><tr><th>Product</th><th class="r">Nodig</th><th class="r">Verpakking</th><th class="r">Kosten</th></tr>`+
+ r.mat.map(m=>`<tr><td>${esc(m.pr.n)}<small>${esc(m.lagen.join(' · '))}</small></td><td class="r">${m.onbekend?'zie TM':(Math.round(m.kg*10)/10).toLocaleString('nl-NL')+' kg'}</td><td class="r">${m.pk?Object.entries(m.pk.cnt).map(([sz,n])=>n+'× '+(+sz).toLocaleString('nl-NL')+' kg').join('<br>'):'<small>'+esc(m.pr.u)+'</small>'}</td><td class="r ${m.kost==null?'miss':''}">${m.kost==null?'geen prijs':eur(m.kost)}</td></tr>`).join('')+`</table>
+ <h2>Benodigdheden</h2><table class="tbl"><tr><th>Artikel</th><th class="r">Aantal</th><th class="r">Kosten</th></tr>`+
+ r.ben.map(b=>`<tr><td>${esc(GEREEDSCHAP[b.k].n)}</td><td class="r">${b.n}</td><td class="r ${b.p==null?'miss':''}">${b.p==null?'geen prijs':eur(b.p*b.n)}</td></tr>`).join('')+`</table>
+ <div class="muted" style="margin-top:6px">Rollers: 1 nieuwe roller per laag per ± 45 m², plus 1 mini-roller per laag. Handgereedschap en diamantschijven tellen niet mee.</div>
+ <h2>Arbeid</h2><div class="grid2"><label class="fld"><small>Uren eigen FTE</small><input inputmode="decimal" value="${esc(q.uFte)}" placeholder="0" onchange="S.q.uFte=this.value;render()"></label><label class="fld"><small>Uren inleen zzp</small><input inputmode="decimal" value="${esc(q.uZzp)}" placeholder="0" onchange="S.q.uZzp=this.value;render()"></label></div>
+ <label class="fld"><small>Opslag op materiaal (%)</small><input inputmode="decimal" value="${esc(opslagMat??'')}" placeholder="vul in" onchange="opslagMat=this.value===''?null:this.value;LS.set('opslagMat',opslagMat);render()"></label>
+ <div class="tot"><small>Klantprijs incl. 21% btw</small><div class="p">${eur(r.verkoopIn)}</div><div style="font-size:13px;margin:4px 0 8px">${r.verkoopIn!=null?eur(r.verkoopIn/r.a)+' per m²':'nog niet compleet'}</div>
+ <div class="ln"><span>Materiaal (kostprijs)</span><b>${r.mis.length?'onvolledig':eur(r.matK)}</b></div><div class="ln"><span>Benodigdheden (kostprijs)</span><b>${eur(r.benK)}</b></div><div class="ln"><span>Arbeid kost / verkoop</span><b>${eur(r.arbK)} / ${eur(r.arbV)}</b></div></div>
+ ${r.mis.length?`<div class="note"><b>${r.mis.length} artikel${r.mis.length>1?'en':''} zonder prijs.</b> Vul ze in bij Prijzen: ${esc([...new Set(r.mis)].join(', '))}.</div>`:''}
+ ${r.ops==null?'<div class="note">Vul de opslag op materiaal in.</div>':''}${r.urenLeeg?'<div class="note">Vul het aantal uren in.</div>':''}
+ <div class="btns noprint"><button class="btn" onclick="window.print()">Materiaallijst PDF</button><button class="btn k" onclick="naarProject()">Maak project →</button></div>
+ <div class="foot">Verbruik volgens de TM-bladen van de fabrikant (zie Kennis), zonder snijverlies.</div>`;
+ return h;
+}
+
+/* ---------- voor/na tekenen ---------- */
+let IMG=null;
+function afterRender(){
+ const q=S.q;
+ if(S.tab==='start'&&S.view==='q'&&q.step===4&&q.fotos[q.fi]){
+  loadImg(q.fotos[q.fi]).then(img=>{IMG=img;if(!q.quad)setupMark(img);else drawBA(img)});
+ }
+ if(S.tab==='projecten'&&S.view==='proj')geoForStreet();
+}
+function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
+function fitSize(img,max=1200){const s=Math.min(1,max/Math.max(img.width,img.height));return[Math.round(img.width*s),Math.round(img.height*s)]}
+function setupMark(img){
+ const c=$('#mk');if(!c)return;const[w,h]=fitSize(img);c.width=w;c.height=h;const x=c.getContext('2d');
+ if(!S.q.pts||S.q.pts.length!==4)S.q.pts=[[.22*w,.58*h],[.78*w,.58*h],[.98*w,.97*h],[.02*w,.97*h]];
+ const R=Math.max(10,w/45);
+ const draw=()=>{x.drawImage(img,0,0,w,h);const p=S.q.pts;x.fillStyle='rgba(255,249,110,.32)';x.strokeStyle='#fff96e';x.lineWidth=Math.max(2,w/250);x.beginPath();p.forEach((pt,i)=>i?x.lineTo(pt[0],pt[1]):x.moveTo(pt[0],pt[1]));x.closePath();x.fill();x.stroke();p.forEach(pt=>{x.beginPath();x.arc(pt[0],pt[1],R,0,7);x.fillStyle='#fff96e';x.fill();x.lineWidth=Math.max(2,w/300);x.strokeStyle='#0b0b0b';x.stroke()})};
+ draw();
+ let act=-1;const pos=e=>{const b=c.getBoundingClientRect();return[(e.clientX-b.left)*w/b.width,(e.clientY-b.top)*h/b.height]};
+ c.onpointerdown=e=>{const[px,py]=pos(e);let best=-1,bd=1e9;S.q.pts.forEach((pt,i)=>{const d=Math.hypot(pt[0]-px,pt[1]-py);if(d<bd){bd=d;best=i}});if(bd<R*4){act=best;c.setPointerCapture(e.pointerId);e.preventDefault()}};
+ c.onpointermove=e=>{if(act<0)return;const[px,py]=pos(e);S.q.pts[act]=[Math.max(0,Math.min(w,px)),Math.max(0,Math.min(h,py))];draw()};
+ c.onpointerup=c.onpointercancel=()=>{act=-1};
+ S.q._wh=[w,h];
+}
+function gebruikVlak(){const[w,h]=S.q._wh;S.q.quad=S.q.pts.map(p=>[p[0]/w,p[1]/h]);render()}
+function hexRgb(h){h=h.replace('#','');return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+function drawAfter(img,w,h){
+ const q=S.q,s=sysOf(q);
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(img,0,0,w,h);
+ const Q=q.quad.map(p=>[p[0]*w,p[1]*h]);
+ const path=()=>{x.beginPath();Q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()};
+ x.save();path();x.clip();
+ const minY=Math.min(...Q.map(p=>p[1])),maxY=Math.max(...Q.map(p=>p[1])),minX=Math.min(...Q.map(p=>p[0])),maxX=Math.max(...Q.map(p=>p[0]));
+ if(s.transparant){
+  // transparante satijnlaag: licht verzadigen + zachte glans
+  x.globalCompositeOperation='soft-light';x.fillStyle='rgba(255,255,255,.25)';x.fillRect(minX,minY,maxX-minX,maxY-minY);x.globalCompositeOperation='source-over';
+ } else {
+  const col=hexRgb(RAL[q.ral]||'#888888');
+  // basis: kleur met behoud van een beetje licht/schaduw van de foto
+  x.fillStyle=`rgb(${col})`;x.fillRect(minX,minY,maxX-minX,maxY-minY);
+  x.globalAlpha=q.afw==='Mat'?.10:.14;x.globalCompositeOperation='luminosity';x.drawImage(img,0,0,w,h);x.globalCompositeOperation='source-over';x.globalAlpha=1;
+  // lichte diepte: verder weg iets lichter
+  const g=x.createLinearGradient(0,minY,0,maxY);g.addColorStop(0,'rgba(255,255,255,.08)');g.addColorStop(1,'rgba(0,0,0,.10)');x.fillStyle=g;x.fillRect(minX,minY,maxX-minX,maxY-minY);
+ }
+ if(q.vlok){
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const cols=['#ecebe6','#c3c7c9','#8a9094','#1c1e20','#6b7276'];
+  const n=Math.round((maxX-minX)*(maxY-minY)/55);
+  for(let i=0;i<n;i++){const yy=minY+rnd()*(maxY-minY),t=(yy-minY)/(maxY-minY+1);const xx=minX+rnd()*(maxX-minX);const sz=(w/900)*(0.6+1.6*t);x.fillStyle=cols[Math.floor(rnd()*cols.length)];x.beginPath();x.ellipse(xx,yy,sz*1.5,sz*.65,rnd()*3.14,0,7);x.fill()}
+ }
+ if(q.afw!=='Mat'){
+  const k=q.afw==='Glans'?1:.5;
+  // spiegeling van wat boven de vloer staat
+  x.save();x.globalAlpha=.30*k;x.filter=`blur(${Math.max(2,w/250)}px)`;x.translate(0,2*minY);x.scale(1,-1);x.drawImage(img,0,0,w,h);x.restore();
+  const g2=x.createLinearGradient(0,minY,0,maxY);g2.addColorStop(0,`rgba(255,255,255,${.22*k})`);g2.addColorStop(.5,`rgba(255,255,255,${.06*k})`);g2.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g2;x.fillRect(minX,minY,maxX-minX,maxY-minY);
+ }
+ x.restore();
+ return c;
+}
+function drawBA(img){
+ const[w,h]=fitSize(img);const c0=$('#cv0'),c1=$('#cv1');if(!c0)return;
+ c0.width=w;c0.height=h;c0.getContext('2d').drawImage(img,0,0,w,h);
+ const after=drawAfter(img,w,h);S.q.render=after;
+ c1.width=w;c1.height=h;c1.getContext('2d').drawImage(after,0,0);
+ const ba=$('#ba'),aft=$('#aft'),hdl=$('#hdl'),knob=$('#knob');
+ const set=f=>{f=Math.max(0,Math.min(1,f));aft.style.clipPath=`inset(0 0 0 ${f*100}%)`;hdl.style.left=knob.style.left=f*100+'%'};
+ const sync=()=>{c1.style.width=c0.getBoundingClientRect().width+'px'};sync();set(.5);
+ let drag=false;const mv=e=>{if(!drag)return;const b=ba.getBoundingClientRect();set(((e.touches?e.touches[0].clientX:e.clientX)-b.left)/b.width)};
+ ba.onpointerdown=e=>{drag=true;mv(e)};window.onpointermove=mv;window.onpointerup=()=>drag=false;window.onresize=sync;
+}
+function combo(){ // naast elkaar voor delen
+ const img=IMG,a=S.q.render;if(!img||!a)return null;const[w,h]=[a.width,a.height];const c=document.createElement('canvas');c.width=w*2+20;c.height=h+90;const x=c.getContext('2d');
+ x.fillStyle='#0b0b0b';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,w,h);x.drawImage(a,w+20,0);
+ x.fillStyle='#fff';x.font=`500 ${Math.round(h/22)}px "IBM Plex Mono",monospace`;x.fillText('VOOR',20,h+55);x.fillStyle='#fff96e';
+ const s=sysOf(S.q);x.fillText(('NA · '+s.merk+(S.q.ral?' · RAL '+S.q.ral:'')+' · '+S.q.afw).toUpperCase(),w+40,h+55);return c}
+function downloadBeeld(){const c=combo();if(!c)return;const a=document.createElement('a');a.download='voor-na.jpg';a.href=c.toDataURL('image/jpeg',.9);a.click()}
+async function deelBeeld(){const c=combo();if(!c)return;const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const f=new File([blob],'voor-na.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Voor en na',text:'Zo kan uw vloer eruitzien (impressie).'})}catch(e){}}else downloadBeeld()}
+function addFotos(files){const q=S.q;[...files].slice(0,5-q.fotos.length).forEach(f=>{const rd=new FileReader();rd.onload=e=>{loadImg(e.target.result).then(img=>{const[w,h]=fitSize(img,1400);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);q.fotos.push(c.toDataURL('image/jpeg',.85));render()})};rd.readAsDataURL(f)})}
+function naarProject(){const q=S.q,s=sysOf(q);const p={id:'p'+Date.now(),naam:'',adres:'',pc:'',plaats:'',tel:'',status:'concept',ruimtes:[{naam:'Ruimte 1',m2:m2()}],sys:s.merk+' · '+s.naam,ral:q.ral,datum:''};projecten.push(p);LS.set('projecten',projecten);S.tab='projecten';S.view='proj';S.proj=p.id;render();window.scrollTo(0,0)}
+
+/* ---------- PROJECTEN ---------- */
+function totM2(p){return Math.round((p.ruimtes||[]).reduce((a,r)=>a+(num(r.m2)||0),0)*10)/10}
+function renderProjList(){
+ return brandTop()+`<div class="pad"><h1>Projecten</h1>${projecten.length?projecten.slice().reverse().map(p=>`<button class="card" onclick="openProj('${p.id}')"><div><b>${esc(p.naam||'Naamloos')}</b><small>${esc([p.adres,p.plaats].filter(Boolean).join(', '))}${totM2(p)?' · '+totM2(p)+' m²':''}</small></div><span class="pill">${esc(p.status)}</span></button>`).join(''):'<div class="sub" style="margin:10px 0">Nog geen projecten.</div>'}
+ <button class="cta" onclick="nieuwProject()"><span>Nieuw project</span><i>+</i></button></div>`;
+}
+function nieuwProject(){const p={id:'p'+Date.now(),naam:'',adres:'',pc:'',plaats:'',tel:'',status:'concept',ruimtes:[{naam:'Ruimte 1',m2:''}],datum:''};projecten.push(p);LS.set('projecten',projecten);S.tab='projecten';S.view='proj';S.proj=p.id;render();window.scrollTo(0,0)}
+function openProj(id){S.tab='projecten';S.view='proj';S.proj=id;render();window.scrollTo(0,0)}
+function curP(){return projecten.find(p=>p.id===S.proj)}
+function setP(k,v){const p=curP();p[k]=v;LS.set('projecten',projecten)}
+function adresStr(p){return [p.adres,[p.pc,p.plaats].filter(Boolean).join(' ')].filter(Boolean).join(', ')}
+function renderProj(){
+ const p=curP();if(!p)return renderProjList();
+ const ad=adresStr(p),enc=encodeURIComponent(ad);
+ const nav=`https://www.google.com/maps/dir/?api=1&destination=${enc}`;
+ const sv=p.ll?`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.ll[1]},${p.ll[0]}`:`https://www.google.com/maps/search/?api=1&query=${enc}`;
+ const msg=`Project ${p.naam||''}\n${ad}\n${(p.ruimtes||[]).map(r=>r.naam+(r.m2?' '+r.m2+' m²':'')).join(' + ')}${totM2(p)?' · totaal '+totM2(p)+' m²':''}${p.datum?'\nDatum: '+p.datum:''}${p.sys?'\nSysteem: '+p.sys+(p.ral?' RAL '+p.ral:''):''}\n\n📍 Navigeer: ${nav}\n🏠 Street View: ${sv}`;
+ return topbar(`<button class="back" onclick="go('projecten')">← Projecten</button>`,esc(p.status))+`<div class="pad"><h1>${esc(p.naam||'Nieuw project')}</h1>
+ <div class="sec"><span>Klant en adres</span></div>
+ <label class="fld"><small>Naam</small><input value="${esc(p.naam)}" placeholder="bijv. Fam. de Vries" onchange="setP('naam',this.value);render()"></label>
+ <label class="fld"><small>Straat en huisnummer</small><input value="${esc(p.adres)}" onchange="setP('adres',this.value);setP('ll',null);render()"></label>
+ <div class="grid2"><label class="fld"><small>Postcode</small><input value="${esc(p.pc)}" onchange="setP('pc',this.value);setP('ll',null);render()"></label><label class="fld"><small>Plaats</small><input value="${esc(p.plaats)}" onchange="setP('plaats',this.value);setP('ll',null);render()"></label></div>
+ <div class="grid2"><label class="fld"><small>Telefoon</small><input inputmode="tel" value="${esc(p.tel)}" onchange="setP('tel',this.value)"></label><label class="fld"><small>Datum uitvoering</small><input type="date" value="${esc(p.datum)}" onchange="setP('datum',this.value)"></label></div>
+ ${ad?`<div class="btns"><a class="btn k" href="${nav}" target="_blank" rel="noopener">➤ Navigeer</a><a class="btn y" id="svbtn" href="${sv}" target="_blank" rel="noopener">◉ Street View</a><a class="btn w" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">↗ Deel via WhatsApp</a>${p.tel?`<a class="btn" href="tel:${esc(p.tel)}">☎ Bel</a>`:''}</div><div class="muted" id="svnote" style="margin-top:6px">${p.ll?'Street View opent direct op het adres.':'Adres wordt opgezocht voor Street View…'}</div>`:'<div class="muted">Vul een adres in voor navigatie, Street View en WhatsApp.</div>'}
+ <div class="sec"><span>Ruimtes</span><span>totaal ${totM2(p)||0} m²</span></div>
+ ${(p.ruimtes||[]).map((r,i)=>`<div class="grid2" style="grid-template-columns:1fr 110px 40px;align-items:center"><label class="fld"><small>Ruimte</small><input value="${esc(r.naam)}" onchange="curP().ruimtes[${i}].naam=this.value;LS.set('projecten',projecten);render()"></label><label class="fld"><small>m²</small><input inputmode="decimal" value="${esc(r.m2)}" onchange="curP().ruimtes[${i}].m2=this.value;LS.set('projecten',projecten);render()"></label><button class="chip" onclick="curP().ruimtes.splice(${i},1);LS.set('projecten',projecten);render()" aria-label="Verwijder">✕</button></div>`).join('')}
+ <button class="btn" onclick="curP().ruimtes.push({naam:'Ruimte '+(curP().ruimtes.length+1),m2:''});LS.set('projecten',projecten);render()">+ Ruimte</button>
+ ${p.sys?`<div class="info">Systeem: <b>${esc(p.sys)}</b>${p.ral?' · RAL '+p.ral:''}</div>`:''}
+ <div class="sec"><span>Status</span></div><div class="chips">${['concept','offerte','gepland','klaar'].map(s=>`<button class="chip ${p.status===s?'on':''}" onclick="setP('status','${s}');render()">${s}</button>`).join('')}</div>
+ <div class="btns" style="margin-top:22px"><button class="btn" onclick="if(confirmDel())delP()">Verwijder project</button></div></div>`;
+}
+function confirmDel(){return window.confirm('Project verwijderen?')}
+function delP(){projecten=projecten.filter(p=>p.id!==S.proj);LS.set('projecten',projecten);go('projecten')}
+async function geoForStreet(){const p=curP();if(!p||p.ll||!adresStr(p))return;
+ try{const r=await fetch('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fq=type:adres&q='+encodeURIComponent(adresStr(p)));const j=await r.json();const d=j.response.docs[0];if(d&&d.centroide_ll){const m=d.centroide_ll.match(/POINT\(([\d.]+) ([\d.]+)\)/);if(m){p.ll=[+m[1],+m[2]];LS.set('projecten',projecten);const b=$('#svbtn');if(b)b.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.ll[1]},${p.ll[0]}`;const n=$('#svnote');if(n)n.textContent='Street View opent direct op het adres ('+d.weergavenaam+').'}}else{const n=$('#svnote');if(n)n.textContent='Adres niet gevonden. Street View opent Google Maps met het adres.'}}catch(e){const n=$('#svnote');if(n)n.textContent='Adres opzoeken lukt nu niet. Street View opent Google Maps met het adres.'}}
+
+/* ---------- PRIJZEN ---------- */
+function renderPrijzen(){
+ const merken=[...new Set(Object.values(P).map(p=>p.m))].filter(m=>m!=='Zand');
+ let h=brandTop()+`<div class="pad"><h1>Prijzen</h1><div class="sub">Jouw inkoopprijzen excl. btw. Leeg = nog geen prijs. Alles wordt alleen op dit apparaat bewaard.</div>
+ <div class="sec"><span>Korting per leverancier</span></div>`+merken.map(m=>`<div class="prow"><span>${esc(m)}</span><input inputmode="decimal" placeholder="— %" value="${esc(korting[m]??'')}" onchange="korting['${m}']=this.value;LS.set('korting',korting)"></div>`).join('')+
+ `<div class="sec"><span>Manuren (excl. btw)</span></div>`+[['fteK','Eigen FTE · kostprijs'],['fteV','Eigen FTE · verkoopprijs'],['zzpK','Inleen zzp · kostprijs'],['zzpV','Inleen zzp · verkoopprijs']].map(([k,l])=>`<div class="prow"><span>${l}</span><input inputmode="decimal" value="${esc(uren[k])}" onchange="uren['${k}']=num(this.value);LS.set('uren',uren)"></div>`).join('')+
+ `<div class="sec"><span>Coatings per verpakking</span></div>`;
+ Object.entries(P).forEach(([id,p])=>{const sizes=p.pk||['kg'];sizes.forEach(sz=>{const key=prijsKey(id,sz);const web=id==='zand'?WEBPRIJS.zand:null;
+  h+=`<div class="prow"><span>${esc(p.n)}<small>${sz==='kg'?'prijs per kg':'verpakking '+(+sz).toLocaleString('nl-NL')+' kg'}${web?' · web '+eur(web.p)+' ('+esc(web.bron)+')':' · geen webprijs gevonden'}</small></span><input inputmode="decimal" placeholder="€ —" value="${esc(prijzen[key]??'')}" onchange="prijzen['${key}']=this.value;LS.set('prijzen',prijzen)"></div>`})});
+ h+=`<div class="sec"><span>Benodigdheden per stuk</span></div>`+Object.entries(GEREEDSCHAP).map(([k,g])=>`<div class="prow"><span>${esc(g.n)}<small>${g.web!=null?'web '+eur(g.web)+' ('+esc(g.bron)+')':'groothandelsprijs nodig'}</small></span><input inputmode="decimal" placeholder="€ —" value="${esc(prijzen['g.'+k]??'')}" onchange="prijzen['g.${k}']=this.value;LS.set('prijzen',prijzen)"></div>`).join('')+
+ `<div class="foot">Webprijzen zijn consumentenprijzen incl. btw en dienen alleen als richtpunt. Vul je eigen inkoopprijs in.</div></div>`;
+ return h;
+}
+
+/* ---------- KENNIS ---------- */
+let kq='';
+function renderKennis(){
+ const brands=Object.keys(KENNIS);
+ return brandTop()+`<div class="pad"><h1>Kennis</h1><div class="sub">TM-bladen, veiligheidsbladen (VIB) en prestatieverklaringen. Links gaan rechtstreeks naar de fabrikant, dus je krijgt altijd de nieuwste versie.</div>
+ <input class="search" style="margin-top:12px" placeholder="Zoek merk of product" value="${esc(kq)}" oninput="kq=this.value;document.getElementById('kl').innerHTML=kennisList()">
+ <div id="kl">${kennisList()}</div>
+ <div class="sec"><span>Systemen in de rekenhulp</span></div>${SYS.map(s=>`<div class="card" style="cursor:default"><div><small>${s.merk} · ${s.type}</small><b>${s.naam}</b><small>${s.lagen.map(l=>l.naam+(l.kg!=null?' '+String(l.kg).replace('.',',')+' kg/m²':'')).join(' · ')}${s.aflak?' · '+s.aflak.naam+' '+String(s.aflak.kg).replace('.',',')+' kg/m² per laag':''}</small></div></div>`).join('')}</div>`;
+}
+function kennisList(){
+ const t=kq.toLowerCase();
+ return Object.entries(KENNIS).map(([b,items])=>{const it=items.filter(i=>!t||b.toLowerCase().includes(t)||i.n.toLowerCase().includes(t)||(i.g||'').toLowerCase().includes(t));if(!it.length)return'';
+  return `<details class="brand" ${t?'open':''}><summary><span>${esc(b)}</span><span class="pill">${it.length}</span></summary>${it.map(i=>`<div class="prod"><b>${esc(i.n)}</b>${i.g?` <small>· ${esc(i.g)}</small>`:''}<div class="doc">${i.k.map(l=>`<a href="${esc(l.u)}" target="_blank" rel="noopener"><i>↓</i>${esc(l.l)}</a>`).join('')}</div>${i.x?`<small>${esc(i.x)}</small>`:''}</div>`).join('')}</details>`}).join('');
+}
+
+/* ---------- start ---------- */
+(function(){const w=$('#welkom');if(!sessionStorage.getItem('vl.welkom')){w.classList.remove('hide')}
+ $('#verder').onclick=()=>{sessionStorage.setItem('vl.welkom','1');w.style.opacity=0;setTimeout(()=>w.classList.add('hide'),350)};render()})();
+</script>
+</body>
+</html>
