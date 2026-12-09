@@ -71,9 +71,11 @@ public class Main extends Activity {
                 cameraUri = null;
                 Intent i;
                 try {
+                    boolean video = false;
+                    for (String t : p.getAcceptTypes()) if (t != null && t.startsWith("video")) video = true;
                     if (p.isCaptureEnabled() && Build.VERSION.SDK_INT >= 29) {
-                        cameraUri = newImageUri("vloer");
-                        i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                        cameraUri = video ? newVideoUri("vloer") : newImageUri("vloer");
+                        i = new Intent(video ? MediaStore.ACTION_VIDEO_CAPTURE : MediaStore.ACTION_IMAGE_CAPTURE);
                         i.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
                         i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
                     } else {
@@ -120,6 +122,15 @@ public class Main extends Activity {
         web.evaluateJavascript("window.appBack?appBack():false", new ValueCallback<String>() {
             public void onReceiveValue(String v) { if (!"true".equals(v)) Main.super.onBackPressed(); }
         });
+    }
+
+    Uri newVideoUri(String prefix) {
+        ContentValues cv = new ContentValues();
+        String name = prefix + "-" + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.US).format(new Date()) + ".mp4";
+        cv.put(MediaStore.Video.Media.DISPLAY_NAME, name);
+        cv.put(MediaStore.Video.Media.MIME_TYPE, "video/mp4");
+        cv.put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/eurofloors");
+        return getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, cv);
     }
 
     Uri newImageUri(String prefix) {

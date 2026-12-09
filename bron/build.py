@@ -1,5 +1,4 @@
-import json,re
+import json
 h=open('/tmp/app/template.html').read()
-src=open('/tmp/app/index.html').read()
-m=re.search(r'const KENNIS=(.*?);\nconst LOGO',src,re.S)
-open('/tmp/app/index.html','w').write(h.replace('/*KENNIS*/',m.group(1)))
+k=open('/tmp/app/kennis_full.json').read()
+open('/tmp/app/index.html','w').write(h.replace('/*KENNIS*/',k))

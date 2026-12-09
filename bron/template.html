@@ -117,12 +117,18 @@ details.brand summary::-webkit-details-marker{display:none}
 #splash .nm{font:400 34px var(--mono);text-transform:uppercase;margin-top:18px;letter-spacing:.02em;line-height:1}
 #splash .tl{font-size:14px;opacity:.7;margin-top:8px}
 #splash .zone{position:relative;height:44px;width:200px;margin-top:40px}
-#splash .bar{position:absolute;left:40px;right:40px;top:20px;height:3px;background:#2a2a2a;border-radius:2px;overflow:hidden;animation:spOut .3s 2.05s forwards}
-#splash .bar i{display:block;height:100%;width:0;background:var(--geel);animation:spFill 2s cubic-bezier(.4,.1,.3,1) forwards}
-#splash button{position:absolute;left:50%;top:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;border:1.4px solid #fff6;background:transparent;color:#fff;border-radius:999px;padding:7px 8px 7px 18px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;animation:spIn 1.5s ease 2.3s forwards;cursor:pointer}
+#splash .bar{position:absolute;left:40px;right:40px;top:20px;height:3px;background:#2a2a2a;border-radius:2px;overflow:hidden;animation:spOut .3s 3.05s forwards}
+#splash .bar i{display:block;height:100%;width:0;background:var(--geel);animation:spFill 3s linear forwards}
+#splash .bar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff55,transparent);width:40px;animation:spShine 1s linear 3 forwards}
+#splash .st{position:absolute;left:0;right:0;top:34px;height:16px;font:500 10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff9;animation:spOut .3s 3.05s forwards}
+#splash .st span{position:absolute;left:0;right:0;opacity:0;animation:spMsg .75s ease both}
+#splash .st span:nth-child(2){animation-delay:.75s}#splash .st span:nth-child(3){animation-delay:1.5s}#splash .st span:nth-child(4){animation-delay:2.25s;animation-name:spMsgLast;animation-fill-mode:forwards}
+@keyframes spMsg{0%{opacity:0}15%,85%{opacity:1}100%{opacity:0}}@keyframes spMsgLast{0%{opacity:0}20%,100%{opacity:1}}
+@keyframes spShine{from{transform:translateX(-40px)}to{transform:translateX(160px)}}
+#splash button{position:absolute;left:50%;top:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;border:1.4px solid #fff6;background:transparent;color:#fff;border-radius:999px;padding:7px 8px 7px 18px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;animation:spIn 1.5s ease 3.3s forwards;cursor:pointer}
 #splash button i{width:28px;height:28px;border-radius:50%;background:var(--geel);color:var(--ink);display:grid;place-items:center;font-style:normal}
 #splash button:active{background:#ffffff1a}
-@keyframes spFill{to{width:100%}}@keyframes spOut{to{opacity:0}}@keyframes spIn{to{opacity:1;pointer-events:auto}}
+@keyframes spFill{0%{width:0}12%{width:16%}22%{width:31%}34%{width:36%}46%{width:58%}58%{width:64%}70%{width:79%}80%{width:83%}92%{width:97%}100%{width:100%}}@keyframes spOut{to{opacity:0}}@keyframes spIn{to{opacity:1;pointer-events:auto}}
 .app .big,.app .card,.app .cta,.app .btn,.app .chip,.app .tile,.app .fin button{transition:transform .12s ease}
 .app .big:active,.app .card:active,.app .cta:active,.app .btn:active,.app .chip:active,.app .tile:active,.app .fin button:active{transform:scale(.97)}
 .app .big .ar,.app .cta i,#splash button i{transition:transform .2s ease}
@@ -143,6 +149,11 @@ details.brand summary::-webkit-details-marker{display:none}
 #toast i{width:22px;height:22px;border-radius:50%;background:var(--geel);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:12px}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.app *,.app *::after,#splash *{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.grid3 .tile{min-height:96px;padding:12px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mitem{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#ddd}
+.mitem img,.mitem video{width:100%;height:100%;object-fit:cover;display:block}.mitem .weg{opacity:.2}
+.mdel{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.viewer{position:fixed;inset:0;background:#000e;z-index:130;display:grid;place-items:center}.viewer img{max-width:100%;max-height:100%}.viewer button{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:20px}
 .hide{display:none!important}
 .muted{color:#666;font-size:12.5px}
 .foot{font-size:11.5px;color:#666;margin-top:18px}
@@ -161,7 +172,7 @@ details.brand summary::-webkit-details-marker{display:none}
   <svg viewBox="0 0 5 3"><g fill="currentColor"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="0" width="1" height="2"/><rect x="3" y="1" width="2" height="1"/></g></svg>
   <div class="nm">eurofloors</div>
   <div class="tl">Vloercoating rekenhulp</div>
-  <div class="zone"><div class="bar"><i></i></div><button id="spVerder">Verder <i>→</i></button></div>
+  <div class="zone"><div class="bar"><i></i></div><div class="st"><span>Leveranciers laden…</span><span>Systemen en verbruik…</span><span>Kleuren en bladen…</span><span>Klaar</span></div><button id="spVerder">Verder <i>→</i></button></div>
 </div>
 <div id="app"></div>
 <div id="toast"><i>✓</i><span></span></div>
@@ -194,6 +205,41 @@ const P={ // producten met verpakkingen (kg)
  sika_3300:{n:'Sikafloor-3300',m:'Sika',pk:null,u:'zie TM-blad'},
  sika_305:{n:'Sikafloor-305 W (seal mat)',m:'Sika',pk:null,u:'zie TM-blad'},
  einza_lps:{n:'Einza LawiPur Satinsiegel',m:'Einza',pk:null,u:'zie TM-blad'},
+ ar_6600:{n:'Arturo EP6600 primer',m:'Arturo',pk:[10,25],u:'set 10 / 25 kg'},
+ ar_6200:{n:'Arturo EP6200 schraplaag',m:'Arturo',pk:[10,25],u:'set 10 / 25 kg'},
+ ar_2500:{n:'Arturo EP2500 gietvloer',m:'Arturo',pk:[10,25],u:'set 10 / 25 kg'},
+ ar_2580:{n:'Arturo EP2580 gietcoating',m:'Arturo',pk:[10,25],u:'set 10 / 25 kg'},
+ ar_3900:{n:'Arturo EP3900 vloercoating',m:'Arturo',pk:[1,3.75,7.5,15,25],u:'set 1 / 3,75 / 7,5 / 15 / 25 kg'},
+ ar_3910:{n:'Arturo EP3910 antislip coating',m:'Arturo',pk:[1,3.75,7.5,15,25],u:'set 1 / 3,75 / 7,5 / 15 / 25 kg'},
+ ar_7600:{n:'Arturo EP7600 toplak extra mat',m:'Arturo',pk:[10],u:'set 10 kg'},
+ ar_pas3790:{n:'Arturo PAS3790 polyaspartic',m:'Arturo',pk:[5,10],u:'set 5 / 10 kg'},
+ ar_pas7790:{n:'Arturo PAS7790 transparant',m:'Arturo',pk:[5,10],u:'set 5 / 10 kg'},
+ ar_2030:{n:'Arturo PU2030 gietvloer',m:'Arturo',pk:[1,5,10,25],u:'set 1 / 5 / 10 / 25 kg'},
+ ar_2050:{n:'Arturo PU2050 gietvloer',m:'Arturo',pk:[1,5,10,25],u:'set 1 / 5 / 10 / 25 kg'},
+ ar_2060:{n:'Arturo PU2060 gietvloer',m:'Arturo',pk:[1,5,10,25],u:'set 1 / 5 / 10 / 25 kg'},
+ ar_mistral:{n:'Arturo Mistral gietvloer',m:'Arturo',pk:[10,25],u:'set 10 / 25 kg'},
+ ar_7310:{n:'Arturo PU7310 toplak mat',m:'Arturo',pk:[2.5,5,10],u:'set 2,5 / 5 / 10 kg'},
+ ar_7750:{n:'Arturo PU7750 toplak extra mat',m:'Arturo',pk:[5,10],u:'set 5 / 10 kg'},
+ ar_flakes:{n:'Arturo Flakes',m:'Arturo',pk:null,u:'per kg'},
+ q_bhh:{n:'Quartzline Primer BHH',m:'Quartzline',pk:[1,12.5,29.4],u:'set 1 / 12,5 / 29,4 kg'},
+ q_gw:{n:'Quartzline Primer GW',m:'Quartzline',pk:[5,10,20,40],u:'set 5 / 10 / 20 / 40 kg'},
+ q_epg:{n:'Quartzline Coating EPG',m:'Quartzline',pk:[7.5,15],u:'set 7,5 / 15 kg'},
+ q_gwv:{n:'Quartzline Coating GWV',m:'Quartzline',pk:[3.75,7.5,15],u:'set 3,75 / 7,5 / 15 kg'},
+ q_slep:{n:'Quartzline SL-EP 2K',m:'Quartzline',pk:[1,25],u:'set 1 / 25 kg'},
+ q_puuv:{n:'Quartzline SL-PU UV',m:'Quartzline',pk:[25],u:'set 25 kg'},
+ q_d60:{n:'Quartzline SL-PU D60',m:'Quartzline',pk:[1,5,12.5,25],u:'set 1 / 5 / 12,5 / 25 kg'},
+ q_sgcol:{n:'Quartzline Coating PU SG Coloured',m:'Quartzline',pk:[1,2.5,5],u:'set 1 / 2,5 / 5 kg'},
+ q_sgnfm:{n:'Quartzline Coating PU SG NF Matt',m:'Quartzline',pk:[5],u:'set 5 kg'},
+ q_mgm:{n:'Quartzline Coating PU MG Matt',m:'Quartzline',pk:[5],u:'set 5 kg'},
+ q_pa:{n:'Quartzline Coating Polyaspartic',m:'Quartzline',pk:[7.5],u:'set 7,5 kg'},
+ q_pat:{n:'Quartzline Polyaspartic Transparent',m:'Quartzline',pk:[7.5],u:'set 7,5 kg'},
+ q_flakes:{n:'Quartzline kleurvlokken',m:'Quartzline',pk:null,u:'zie TM-blad'},
+ s_170:{n:'SOPREMA ALSAN 170 primer',m:'SOPREMA',pk:[10],u:'blik 10 kg'},
+ s_870:{n:'SOPREMA ALSAN 870 RS slijtlaag',m:'SOPREMA',pk:null,u:'zie TM-blad'},
+ s_970:{n:'SOPREMA ALSAN 970 F finish',m:'SOPREMA',pk:[10],u:'emmer 10 kg'},
+ s_971:{n:'SOPREMA ALSAN 971 F structuur fijn',m:'SOPREMA',pk:[15],u:'emmer 15 kg'},
+ s_972:{n:'SOPREMA ALSAN 972 F structuur',m:'SOPREMA',pk:[15],u:'emmer 15 kg'},
+ s_chips:{n:'SOPREMA DECO CHIPS',m:'SOPREMA',pk:null,u:'zie TM-blad'},
  zand:{n:'Kwartszand 0,3–0,8 mm vuurgedroogd',m:'Zand',pk:[25],u:'zak 25 kg'},
  chips:{n:'MC-Dekorchips (vlokken)',m:'MC-Bauchemie',pk:null,u:'zie TM-blad'}
 };
@@ -224,10 +270,70 @@ const SYS=[
   aflak:null},
  {id:'einza_pvc',type:'PU',merk:'Einza',naam:'LawiPur Satinsiegel op PVC/LVT',ond:['pvc'],kleuren:null,kl:'transparant',glans:'zijdeglans',transparant:true,
   lagen:[{p:'einza_lps',kg:.15,naam:'LawiPur Satinsiegel laag 1'},{p:'einza_lps',kg:.15,naam:'LawiPur Satinsiegel laag 2'}],
-  aflak:null}
+  aflak:null},
+ {id:'ar_3900',type:'Epoxy',merk:'Arturo',naam:'EP3900 rolcoating',ond:['beton','cement'],kleuren:null,kl:'Arturo RAL-kleurenkaart EP3900 (zie Kennis)',glans:'glans',
+  lagen:[{p:'ar_6600',kg:.275,naam:'Primer EP6600'},{p:'ar_3900',kg:.25,naam:'EP3900 laag 1'},{p:'ar_3900',kg:.25,naam:'EP3900 laag 2',alleen:'glad'},{p:'ar_3910',kg:.225,naam:'EP3910 antislip toplaag',alleen:'antislip'}],
+  aflak:{p:'ar_7600',kg:.12,naam:'Toplak EP7600 (extra mat)'}},
+ {id:'ar_2500',type:'Epoxy',merk:'Arturo',naam:'EP2500 gietvloer 2 mm',ond:['beton','cement'],kleuren:null,kl:'Arturo RAL-kleurenkaart EP2500 (zie Kennis)',glans:'glans',
+  lagen:[{p:'ar_6600',kg:.275,naam:'Primer EP6600'},{p:'ar_6200',kg:.9,naam:'Schraplaag EP6200'},{p:'ar_2500',kg:3.5,naam:'EP2500 gietlaag 2 mm (incl. zandvulling)'}],
+  aflak:{p:'ar_7600',kg:.12,naam:'Toplak EP7600 (extra mat)'}},
+ {id:'ar_2580',type:'Epoxy',merk:'Arturo',naam:'EP2580 gietcoating',ond:['beton','cement'],kleuren:null,kl:'Arturo kleurenoverzicht EP2580 (zie Kennis)',glans:'glans',
+  lagen:[{p:'ar_6200',kg:.9,naam:'Schraplaag EP6200'},{p:'ar_2580',kg:.65,naam:'EP2580 gietcoating'}],
+  aflak:{p:'ar_7600',kg:.12,naam:'Toplak EP7600 (extra mat)'}},
+ {id:'ar_2050',type:'PU',merk:'Arturo',naam:'PU2050 gietvloer 2 mm (UV-stabiel)',ond:['beton','cement'],kleuren:null,kl:'Arturo kleurenoverzicht PU2050 (zie Kennis)',glans:'mat (met toplak)',
+  lagen:[{p:'ar_6600',kg:.275,naam:'Primer EP6600'},{p:'zand',kg:.5,naam:'Licht instrooien zand'},{p:'ar_2050',kg:3.06,naam:'PU2050 gietlaag 2 mm'}],
+  aflak:{p:'ar_7310',kg:.095,naam:'Toplak PU7310 (mat)'}},
+ {id:'ar_2030',type:'PU',merk:'Arturo',naam:'PU2030 comfort 2 mm (Shore D30)',ond:['beton','cement'],kleuren:null,kl:'Arturo kleurenoverzicht PU2030 (zie Kennis)',glans:'mat (met toplak)',
+  lagen:[{p:'ar_6600',kg:.275,naam:'Primer EP6600'},{p:'zand',kg:.5,naam:'Licht instrooien zand'},{p:'ar_2030',kg:3.12,naam:'PU2030 gietlaag 2 mm'}],
+  aflak:{p:'ar_7310',kg:.095,naam:'Toplak PU7310 (mat)'}},
+ {id:'ar_2060',type:'PU',merk:'Arturo',naam:'PU2060 gietvloer 2 mm (hard)',ond:['beton','cement'],kleuren:null,kl:'Arturo kleurenoverzicht PU2060 (zie Kennis)',glans:'mat (met toplak)',
+  lagen:[{p:'ar_6600',kg:.275,naam:'Primer EP6600'},{p:'zand',kg:.5,naam:'Licht instrooien zand'},{p:'ar_2060',kg:3.0,naam:'PU2060 gietlaag 2 mm'}],
+  aflak:{p:'ar_7310',kg:.095,naam:'Toplak PU7310 (mat)'}},
+ {id:'ar_mistral',type:'PU',merk:'Arturo',naam:'Mistral minerale look 2 mm',ond:['beton','cement'],kleuren:null,kl:'Arturo kleurenoverzicht Mistral (zie Kennis)',glans:'mat',
+  lagen:[{p:'ar_6600',kg:.275,naam:'Primer EP6600'},{p:'ar_6200',kg:.9,naam:'Schraplaag EP6200'},{p:'ar_mistral',kg:3.04,naam:'Mistral gietlaag 2 mm'}],
+  aflak:{p:'ar_7310',kg:.095,naam:'Toplak PU7310 (mat) of PU7750 (extra mat)'}},
+ {id:'ar_pas',type:'Sneldrogend',merk:'Arturo',naam:'PAS3790 polyaspartic',ond:['beton','cement','oude coating'],kleuren:null,kl:'Arturo RAL-kleurenkaart PAS3790 (zie Kennis)',glans:'glans',
+  lagen:[{p:'ar_pas3790',kg:.25,naam:'PAS3790 als primer'},{p:'ar_pas3790',kg:.25,naam:'PAS3790 coating'}],
+  aflak:{p:'ar_pas7790',kg:.3,naam:'Toplak PAS7790 (transparant glans)'}},
+ {id:'ar_pas_vlok',type:'Vlokken',merk:'Arturo',naam:'PAS3790 + Flakes',ond:['beton','cement','oude coating'],kleuren:null,kl:'grondkleur PAS3790 + Arturo Flakes-kaart',glans:'glans',
+  lagen:[{p:'ar_pas3790',kg:.25,naam:'PAS3790 als primer'},{p:'ar_pas3790',kg:.25,naam:'PAS3790 grondlaag'},{p:'ar_flakes',kg:null,naam:'Flakes vol instrooien'},{p:'ar_pas7790',kg:.85,naam:'PAS7790 op ingestrooide laag'}],
+  aflak:null},
+ {id:'q_epg',type:'Epoxy',merk:'Quartzline',naam:'Coating EPG rolcoating',ond:['beton','cement'],kleuren:ALLE_RAL,kl:'vrijwel alle RAL, NCS en Sikkens',glans:'glans',
+  lagen:[{p:'q_bhh',kg:.225,naam:'Primer BHH'},{p:'q_epg',kg:.3,naam:'Coating EPG laag 1'},{p:'q_epg',kg:.3,naam:'Coating EPG laag 2'}],
+  aflak:{p:'q_mgm',kg:.14,naam:'Topcoat PU MG Matt'}},
+ {id:'q_gwv',type:'Epoxy',merk:'Quartzline',naam:'Coating GWV (waterbasis)',ond:['beton','cement','oude coating'],kleuren:ALLE_RAL,kl:'vrijwel alle RAL, NCS en Sikkens',glans:'zijdeglans',
+  lagen:[{p:'q_gw',kg:.125,naam:'Primer GW'},{p:'q_gwv',kg:.225,naam:'Coating GWV laag 1'},{p:'q_gwv',kg:.225,naam:'Coating GWV laag 2'}],
+  aflak:null},
+ {id:'q_slep',type:'Epoxy',merk:'Quartzline',naam:'SL-EP 2K gietvloer 2 mm',ond:['beton','cement'],kleuren:ALLE_RAL,kl:'vrijwel alle RAL, NCS en Sikkens',glans:'hoogglans',
+  lagen:[{p:'q_bhh',kg:.225,naam:'Primer BHH'},{p:'q_slep',kg:3.28,naam:'SL-EP 2K gietlaag 2 mm'}],
+  aflak:{p:'q_mgm',kg:.14,naam:'Topcoat PU MG Matt (binnen 24 u)'}},
+ {id:'q_puuv',type:'PU',merk:'Quartzline',naam:'SL-PU UV gietvloer 2 mm',ond:['beton','cement'],kleuren:ALLE_RAL,kl:'vrijwel alle RAL, NCS en Sikkens',glans:'mat (met toplaag)',
+  lagen:[{p:'q_bhh',kg:.225,naam:'Primer BHH'},{p:'q_puuv',kg:2.84,naam:'SL-PU UV gietlaag 2 mm'}],
+  aflak:{p:'q_sgnfm',kg:.14,naam:'Toplaag Coating PU SG NF Matt'},aflakVerplicht:true},
+ {id:'q_d60',type:'PU',merk:'Quartzline',naam:'SL-PU D60 gietvloer 2 mm',ond:['beton','cement'],kleuren:ALLE_RAL,kl:'kleur via Coating PU SG Coloured',glans:'zijdeglans',
+  lagen:[{p:'q_bhh',kg:.225,naam:'Primer BHH'},{p:'q_d60',kg:2.8,naam:'SL-PU D60 gietlaag 2 mm'},{p:'q_sgcol',kg:.14,naam:'Coating PU SG Coloured (verplicht, UV)'}],
+  aflak:{p:'q_sgnfm',kg:.14,naam:'Extra toplaag PU SG NF Matt'}},
+ {id:'q_pa',type:'Sneldrogend',merk:'Quartzline',naam:'Coating Polyaspartic (1 dag)',ond:['beton','cement','oude coating'],kleuren:ALLE_RAL,kl:'kleur volgens Quartzline-kaart',glans:'hoogglans',
+  lagen:[{p:'q_gw',kg:.125,naam:'Primer GW'},{p:'q_pa',kg:.275,naam:'Polyaspartic laag 1',alleen:'glad'},{p:'q_pa',kg:.275,naam:'Polyaspartic laag 2',alleen:'glad'},{p:'q_pa',kg:.2,naam:'Polyaspartic laag 1',alleen:'antislip'},{p:'zand',kg:.45,naam:'Instrooien kwarts',alleen:'antislip'},{p:'q_pa',kg:.4,naam:'Polyaspartic toplaag',alleen:'antislip'}],
+  aflak:{p:'q_mgm',kg:.14,naam:'PU MG Matt (binnen 24 u)'}},
+ {id:'q_pa_vlok',type:'Vlokken',merk:'Quartzline',naam:'Polyaspartic + vlokken',ond:['beton','cement','oude coating'],kleuren:ALLE_RAL,kl:'grondkleur + vlokkenmix (monstermap)',glans:'hoogglans',
+  lagen:[{p:'q_gw',kg:.125,naam:'Primer GW'},{p:'q_pa',kg:.2,naam:'Polyaspartic grondlaag'},{p:'q_flakes',kg:.45,naam:'Vlokken 1 mm instrooien (0,35–0,55)'},{p:'q_pat',kg:.4,naam:'Polyaspartic Transparent topcoat'}],
+  aflak:null},
+ {id:'s_protect',type:'PMMA',merk:'SOPREMA',naam:'ALSAN Deco Protect (gietvloer)',ond:['beton','cement'],kleuren:ALLE_RAL,kl:'ALSAN 970 F: bijna alle RAL',glans:'zijdeglans',
+  lagen:[{p:'s_170',kg:.6,naam:'Primer ALSAN 170'},{p:'s_870',kg:4,naam:'Slijtlaag ALSAN 870 RS'},{p:'zand',kg:5,naam:'Instrooien kwartszand'},{p:'s_970',kg:.6,naam:'Finish ALSAN 970 F'}],
+  aflak:null,cert:'PMMA: katalysator ALSAN CAT toevoegen volgens TM-blad. Verbruik = minimum uit de ALSAN-systeemtabel.'},
+ {id:'s_finish',type:'PMMA',merk:'SOPREMA',naam:'ALSAN Deco Finish+ (coating)',ond:['beton','cement'],kleuren:ALLE_RAL,kl:'ALSAN 970 F: bijna alle RAL',glans:'zijdeglans',
+  lagen:[{p:'s_170',kg:.6,naam:'Primer ALSAN 170'},{p:'s_970',kg:.6,naam:'Finish ALSAN 970 F'},{p:'s_chips',kg:.05,naam:'DECO CHIPS instrooien'}],
+  aflak:null,cert:'PMMA: katalysator ALSAN CAT toevoegen volgens TM-blad.'},
+ {id:'s_struct_fine',type:'PMMA',merk:'SOPREMA',naam:'ALSAN Deco Structure Fine',ond:['beton','cement'],kleuren:null,kl:'ALSAN 971 F: 34 RAL (zie TM-blad)',glans:'mat antislip',
+  lagen:[{p:'s_170',kg:.6,naam:'Primer ALSAN 170'},{p:'s_971',kg:1.5,naam:'ALSAN 971 F structuurlaag'}],
+  aflak:null,cert:'PMMA: katalysator ALSAN CAT toevoegen volgens TM-blad.'},
+ {id:'s_struct',type:'PMMA',merk:'SOPREMA',naam:'ALSAN Deco Structure (grof)',ond:['beton','cement'],kleuren:null,kl:'ALSAN 972 F: 23 RAL (zie TM-blad)',glans:'mat antislip',
+  lagen:[{p:'s_170',kg:.6,naam:'Primer ALSAN 170'},{p:'s_972',kg:3.5,naam:'ALSAN 972 F structuurlaag'}],
+  aflak:null,cert:'PMMA: katalysator ALSAN CAT toevoegen volgens TM-blad.'}
 ];
 const ONDERGROND=[['beton','Beton'],['cement','Cementdekvloer'],['oude coating','Oude coating'],['tegels','Tegels'],['pvc','PVC / LVT / linoleum'],['anhydriet','Anhydriet']];
-const TYPES=['Epoxy','PU','Sneldrogend','Vlokken'];
+const TYPES=['Epoxy','PU','PMMA','Sneldrogend','Vlokken'];
 const GEREEDSCHAP={
  roller25:{n:'Anza Titex roller 25 cm (2K)',web:7.87,bron:'Verfwebwinkel, incl. btw'},
  roller10:{n:'Anza Titex roller 10 cm',web:1.91,bron:'Verfwebwinkel, incl. btw'},
@@ -252,7 +358,7 @@ let opslagMat=LS.get('opslagMat',null);
 
 /* ---------- state ---------- */
 const S={tab:'start',view:'home',q:null,proj:null};
-function newQ(){return {step:1,fotos:[],fi:0,ond:null,m2:'',lasL:'',lasB:'',type:null,sys:null,ral:null,afw:'Mat',aflak:2,antislip:false,quad:null,uFte:'',uZzp:'',render:null,fin:null};}
+function newQ(){return {step:1,media:[],ond:null,m2:'',lasL:'',lasB:'',type:null,sys:null,ral:null,afw:'Mat',aflak:2,antislip:false,quad:null,uFte:'',uZzp:'',render:null,fin:null};}
 
 const $=s=>document.querySelector(s);
 const APP=/eurofloorsApp/.test(navigator.userAgent)||!!window.Native;if(APP)document.documentElement.classList.add('app');
@@ -309,12 +415,9 @@ function renderQ(){
  const q=S.q;
  let h=topbar(`<button class="back" onclick="qBack()">← Snel m²-prijs</button>`,q.step+'/4')+'<div class="pad">'+stepBar(q.step)+'<div class="qbody">';
  if(q.step===1){
-  h+=`<h1 style="font-size:21px">Fotografeer de vloer</h1><div class="sub">Maak 1 tot 5 foto's. Loop rustig de ruimte rond. De eerste foto gebruiken we voor de voor/na.</div>
-  <div class="grid2" style="margin-top:14px">
-   <label class="tile"><span class="dot" style="background:var(--geel)">◉</span><b>Foto maken</b><input type="file" accept="image/*" capture="environment" onchange="addFotos(this.files)"></label>
-   <label class="tile"><span class="dot" style="background:var(--blauw)">▦</span><b>Uit galerij</b><input type="file" accept="image/*" multiple onchange="addFotos(this.files)"></label>
-  </div>
-  ${q.fotos.length?`<div class="sec"><span>${q.fotos.length} foto${q.fotos.length>1?"'s":''} · tik om de voor/na-foto te kiezen</span></div><div class="thumbs">${q.fotos.map((f,i)=>`<img src="${f}" class="${i===q.fi?'on':''}" onclick="S.q.fi=${i};render()">`).join('')}</div>`:''}
+  h+=`<h1 style="font-size:21px">Foto's en video</h1><div class="sub">Leg de ruimte vast. De foto's en video's worden bij het project bewaard.</div>
+  ${mediaKnoppen("S.q")}
+  ${mediaLijst(q.media,"S.q")}
   <div class="sec"><span>Ondergrond</span></div>
   <div class="chips">${ONDERGROND.map(([k,l])=>`<button class="chip ${q.ond===k?'on':''}" onclick="S.q.ond='${k}';S.q.sys=null;render()">${l}</button>`).join('')}</div>
   <div class="info">Automatisch herkennen van de ondergrond en m² uit de foto komt in de app-versie. Nu kies je het zelf.</div>
@@ -323,7 +426,7 @@ function renderQ(){
  if(q.step===2){
   const a=m2();
   h+=`<h1 style="font-size:21px">Hoeveel m²?</h1>
-  ${q.fotos[q.fi]?`<img src="${q.fotos[q.fi]}" style="width:100%;height:170px;object-fit:cover;border-radius:20px;margin-top:6px">`:''}
+  ${(q.media||[]).find(m=>m.t==='image')?`<img data-mid="${q.media.find(m=>m.t==='image').id}" style="width:100%;height:170px;object-fit:cover;border-radius:20px;margin-top:6px;background:#ddd">`:''}
   <label class="fld" style="margin-top:10px"><small>Oppervlakte (m²)</small><input inputmode="decimal" value="${esc(q.m2)}" placeholder="bijv. 25" oninput="S.q.m2=this.value;upd2()"></label>
   <div class="sec"><span>Of meet met de laser</span></div>
   <div class="grid2"><label class="fld"><small>Lengte (m)</small><input inputmode="decimal" value="${esc(q.lasL)}" oninput="S.q.lasL=this.value;upd2()"></label><label class="fld"><small>Breedte (m)</small><input inputmode="decimal" value="${esc(q.lasB)}" oninput="S.q.lasB=this.value;upd2()"></label></div>
@@ -338,11 +441,11 @@ function renderQ(){
   <div class="sec"><span>Merk / systeem</span><span>${opts.length} passend</span></div>
   ${opts.length?opts.map(o=>`<button class="card" style="${q.sys===o.id?'outline:2.5px solid var(--ink)':''}" onclick="kiesSys('${o.id}')"><div><small>${o.merk} · ${o.type}</small><b>${o.naam}</b><small>${o.lagen.length+(o.aflak?1:0)} lagen · ${o.glans}</small></div>${q.sys===o.id?'<span class="pill k">gekozen</span>':''}</button>`).join(''):`<div class="note">Geen systeem voor deze ondergrond en dit type. Kies een ander type.</div>`}
   ${s?renderKleur(s):''}
-  ${s?`<div class="sec"><span>Afwerking (voor de impressie)</span></div><div class="chips">${['Mat','Zijdeglans','Glans'].map(a=>`<button class="chip ${q.afw===a?'on':''}" onclick="S.q.afw='${a}';render()">${a}</button>`).join('')}</div>
+  ${s?`<div class="sec"><span>Afwerking</span></div><div class="chips">${['Mat','Zijdeglans','Glans'].map(a=>`<button class="chip ${q.afw===a?'on':''}" onclick="S.q.afw='${a}';render()">${a}</button>`).join('')}</div>
   <div class="sec"><span>Antislip (zand instrooien)</span></div><div class="chips"><button class="chip ${q.antislip?'on':''}" onclick="S.q.antislip=true;render()">Ja</button><button class="chip ${!q.antislip?'on':''}" onclick="S.q.antislip=false;render()">Nee</button></div>
   ${s.aflak?`<div class="sec"><span>Aantal keer aflakken</span></div><div class="chips">${(s.aflakVerplicht?[1,2]:[0,1,2]).map(n=>`<button class="chip ${q.aflak===n?'on':''}" onclick="S.q.aflak=${n};render()">${n?n+'×':'Geen'}</button>`).join('')}</div>`:`<div class="muted" style="margin-top:12px">Dit systeem heeft geen aparte aflak (${s.glans}).</div>`}
   ${s.cert?`<div class="note">${s.cert}</div>`:''}`:''}
-  <button class="cta" ${s&&(q.ral||s.transparant)?'':'disabled'} onclick="qNext()"><span>Maak eindresultaat</span><i>✦</i></button>
+  <button class="cta" ${s&&(q.ral||s.transparant)?'':'disabled'} onclick="qNext()"><span>Bereken prijs</span><i>→</i></button>
   ${s&&!(q.ral||s.transparant)?'<div class="muted" style="margin-top:6px">Kies eerst een kleur.</div>':''}`;
  }
  if(q.step===4) h+=renderResult();
@@ -367,11 +470,13 @@ function lagenVan(q){const s=sysOf(q);let L=s.lagen.filter(l=>!l.alleen||(l.alle
  if(q.antislip&&!s.lagen.some(l=>l.alleen==='antislip')&&s.id!=='einza_pvc')L=L.concat([{p:'zand',kg:1.5,naam:'Instrooien zand (antislip)'}]);
  if(s.aflak)for(let i=0;i<q.aflak;i++)L.push({...s.aflak,naam:s.aflak.naam+(q.aflak>1?' · laag '+(i+1):'')});
  return L}
-function packs(kg,pk){ // kleinste combinatie die >= kg dekt (max 2 maten)
+function packs(kg,pk){ // praktische combinatie (max 2 maten): weinig overschot én weinig emmers
  if(!pk||kg==null)return null;
- const sizes=[...pk].sort((a,b)=>b-a);let best=null;
- const big=sizes[0],small=sizes[sizes.length-1];
- for(let nb=0;nb<=Math.ceil(kg/big)+1;nb++){const rest=kg-nb*big;const ns=rest>0?Math.ceil(rest/small-1e-9):0;const tot=nb*big+ns*small;const cnt={};if(nb)cnt[big]=nb;if(ns)cnt[small]=(cnt[small]||0)+ns;const c={tot,cnt,n:nb+ns};if(!best||c.tot<best.tot-1e-9||(Math.abs(c.tot-best.tot)<1e-9&&c.n<best.n))best=c}
+ const sizes=[...new Set(pk)].sort((a,b)=>b-a),pen=sizes[0]*0.1;let best=null;
+ for(let i=0;i<sizes.length;i++)for(let j=i;j<sizes.length;j++){const big=sizes[i],small=sizes[j];
+  for(let nb=0;nb<=Math.ceil(kg/big-1e-9);nb++){const rest=kg-nb*big;const ns=(rest>1e-9&&small!==big)?Math.ceil(rest/small-1e-9):0;const nb2=(small===big&&rest>1e-9)?nb+Math.ceil(rest/big-1e-9):nb;
+   const tot=nb2*big+ns*small;if(tot<kg-1e-9)continue;const cnt={};if(nb2)cnt[big]=nb2;if(ns)cnt[small]=(cnt[small]||0)+ns;const n=nb2+ns;const c={tot,cnt,n,cost:tot+n*pen};
+   if(!best||c.cost<best.cost-1e-9)best=c}}
  return best}
 function prijsKey(pid,size){return pid+'@'+size}
 function getPrijs(key){const v=prijzen[key];return v==null||v===''?null:+v}
@@ -404,15 +509,7 @@ function bereken(q){
 function renderResult(){
  const q=S.q,s=sysOf(q),r=bereken(q);
  const titel=`${s.merk} · ${s.naam}`;S._kp=r.verkoopIn;
- let h=`<h1 style="font-size:21px">Eindresultaat</h1><div class="sub">${esc(titel)}${q.ral?' · RAL '+q.ral:''} · ${q.afw}${s.aflak?' · '+(q.aflak?q.aflak+'× aflak':'geen aflak'):''}</div>`;
- if(q.fotos[q.fi]){
-  if(!q.quad){h+=`<div class="sec"><span>Sleep de 4 gele punten naar de hoeken van de vloer</span></div><div class="mark" id="mark"><canvas id="mk"></canvas></div><div class="muted" style="margin-top:6px">Alleen het gele vlak wordt aangepast. Muren, deur en spullen blijven hetzelfde.</div><button class="cta" onclick="gebruikVlak()"><span>Gebruik dit vlak</span><i>✦</i></button>`}
-  else{h+=`<div class="ba" id="ba" style="margin-top:10px"><canvas id="cv0"></canvas><div class="after" id="aft"><canvas id="cv1"></canvas></div><div class="hdl" id="hdl"></div><div class="knob" id="knob">⇆</div><span class="lbl a">Voor</span><span class="lbl b">Na · impressie</span></div>
-  <div class="fin">${['Mat','Zijdeglans','Glans'].map(a=>`<button class="${q.afw===a?'on':''}" onclick="S.q.afw='${a}';render()">${a}</button>`).join('')}</div>
-  <div class="fin" style="grid-template-columns:1fr 1fr"><button class="${q.vlok?'on':''}" onclick="S.q.vlok=!S.q.vlok;render()">Vlokken ${q.vlok?'aan':'uit'}</button><button onclick="S.q.quad=null;render()">Vlak aanpassen</button></div>
-  <div class="btns"><button class="btn k" onclick="deelBeeld()">Deel voor/na</button><button class="btn" onclick="downloadBeeld()">Download foto</button></div>
-  <div class="muted" style="margin-top:6px">Impressie. De echte kleur kan afwijken: laat een kleurstaal zien.</div>`}
- } else h+=`<div class="info">Geen foto toegevoegd, dus geen voor/na. Ga terug naar stap 1 om een foto te maken.</div>`;
+ let h=`<h1 style="font-size:21px">Prijs en materiaal</h1><div class="sub">${esc(titel)}${q.ral?' · RAL '+q.ral:''} · ${q.afw}${s.aflak?' · '+(q.aflak?q.aflak+'× aflak':'geen aflak'):''}</div>`;
  h+=`<h2>Materiaal · ${r.a.toLocaleString('nl-NL')} m²</h2><table class="tbl"><tr><th>Product</th><th class="r">Nodig</th><th class="r">Verpakking</th><th class="r">Kosten</th></tr>`+
  r.mat.map(m=>`<tr><td>${esc(m.pr.n)}<small>${esc(m.lagen.join(' · '))}</small></td><td class="r">${m.onbekend?'zie TM':(Math.round(m.kg*10)/10).toLocaleString('nl-NL')+' kg'}</td><td class="r">${m.pk?Object.entries(m.pk.cnt).map(([sz,n])=>n+'× '+(+sz).toLocaleString('nl-NL')+' kg').join('<br>'):'<small>'+esc(m.pr.u)+'</small>'}</td><td class="r ${m.kost==null?'miss':''}">${m.kost==null?'geen prijs':eur(m.kost)}</td></tr>`).join('')+`</table>
  <h2>Benodigdheden</h2><table class="tbl"><tr><th>Artikel</th><th class="r">Aantal</th><th class="r">Kosten</th></tr>`+
@@ -433,9 +530,7 @@ function renderResult(){
 let IMG=null;
 function afterRender(){
  const q=S.q;
- if(S.tab==='start'&&S.view==='q'&&q.step===4&&q.fotos[q.fi]){
-  loadImg(q.fotos[q.fi]).then(img=>{IMG=img;if(!q.quad)setupMark(img);else drawBA(img)});
- }
+ hydrateMedia();
  if(S.tab==='projecten'&&S.view==='proj')geoForStreet();
  if(S.tab==='start'&&S.view==='q'&&q&&q.step===4){if(S._kp!=null&&S._kp!==LASTPRICE)countUp($('#kp'),S._kp);LASTPRICE=S._kp}else LASTPRICE=null;
 }
@@ -510,11 +605,31 @@ function combo(){ // naast elkaar voor delen
 function downloadBeeld(){const c=combo();if(!c)return;if(window.Native&&Native.saveImage){Native.saveImage(c.toDataURL('image/jpeg',.9).split(',')[1]);return}const a=document.createElement('a');a.download='voor-na.jpg';a.href=c.toDataURL('image/jpeg',.9);a.click()}
 async function deelBeeld(){const c=combo();if(!c)return;if(window.Native&&Native.shareImage){Native.shareImage(c.toDataURL('image/jpeg',.9).split(',')[1],'Zo kan uw vloer eruitzien (impressie).');return}const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const f=new File([blob],'voor-na.jpg',{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Voor en na',text:'Zo kan uw vloer eruitzien (impressie).'})}catch(e){}}else downloadBeeld()}
-function addFotos(files){const q=S.q;[...files].slice(0,5-q.fotos.length).forEach(f=>{const rd=new FileReader();rd.onload=e=>{loadImg(e.target.result).then(img=>{const[w,h]=fitSize(img,1400);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);q.fotos.push(c.toDataURL('image/jpeg',.85));render()})};rd.readAsDataURL(f)})}
+/* ---------- foto's en video's (IndexedDB) ---------- */
+const MDB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((res,rej)=>{const r=indexedDB.open('vl.media',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)})},
+ async put(id,blob){const d=await this.open();return new Promise((res,rej)=>{const x=d.transaction('m','readwrite');x.objectStore('m').put(blob,id);x.oncomplete=res;x.onerror=()=>rej(x.error)})},
+ async get(id){const d=await this.open();return new Promise(res=>{const r=d.transaction('m').objectStore('m').get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)})},
+ async del(id){const d=await this.open();d.transaction('m','readwrite').objectStore('m').delete(id)}};
+const URLS={};
+async function mediaUrl(id){if(URLS[id])return URLS[id];const b=await MDB.get(id);if(!b)return null;return URLS[id]=URL.createObjectURL(b)}
+function hydrateMedia(){document.querySelectorAll('[data-mid]').forEach(async el=>{const u=await mediaUrl(el.dataset.mid);if(u)el.src=u;else el.classList.add('weg')})}
+function mediaKnoppen(owner){return `<div class="grid3">
+ <label class="tile"><span class="dot" style="background:var(--geel)">◉</span><b>Foto</b><input type="file" accept="image/*" capture="environment" onchange="addMedia(this.files,${owner})"></label>
+ <label class="tile"><span class="dot" style="background:var(--ink);color:var(--geel)">▶</span><b>Video</b><input type="file" accept="video/*" capture="environment" onchange="addMedia(this.files,${owner})"></label>
+ <label class="tile"><span class="dot" style="background:var(--blauw)">▦</span><b>Galerij</b><input type="file" accept="image/*,video/*" multiple onchange="addMedia(this.files,${owner})"></label></div>`}
+function mediaLijst(list,owner){list=list||[];if(!list.length)return '';return `<div class="sec"><span>${list.filter(m=>m.t==='image').length} foto's · ${list.filter(m=>m.t==='video').length} video's</span></div><div class="mgrid">${list.map((m,i)=>`<div class="mitem">${m.t==='video'?`<video data-mid="${m.id}" controls playsinline preload="metadata"></video>`:`<img data-mid="${m.id}" onclick="bekijk('${m.id}')">`}<button class="mdel" onclick="delMedia(${owner},${i})" aria-label="Verwijder">×</button></div>`).join('')}</div>`}
+async function addMedia(files,owner){if(!owner)return;owner.media=owner.media||[];
+ for(const f of [...files]){const id='m'+Date.now()+Math.random().toString(36).slice(2,7);
+  try{if(f.type.startsWith('video')){await MDB.put(id,f);owner.media.push({id,t:'video',n:f.name})}
+  else{const img=await loadImg(URL.createObjectURL(f));const[w,h]=fitSize(img,1600);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));await MDB.put(id,b);owner.media.push({id,t:'image'})}}catch(e){alert('Opslaan van '+f.name+' lukte niet.')}}
+ if(owner!==S.q)LS.set('projecten',projecten);render();toast('Opgeslagen')}
+function delMedia(owner,i){const m=owner.media[i];if(!m||!confirm('Verwijderen?'))return;owner.media.splice(i,1);if(owner!==S.q){MDB.del(m.id);LS.set('projecten',projecten)}render()}
+async function bekijk(id){const u=await mediaUrl(id);if(!u)return;const d=document.createElement('div');d.className='viewer';d.innerHTML=`<img src="${u}"><button aria-label="Sluiten">×</button>`;d.onclick=()=>d.remove();document.body.appendChild(d)}
 window.appBack=function(){if(!$('#splash').classList.contains('hide'))return false;if(S.tab==='start'&&S.view==='q'){qBack();return true}if(S.view!=='home'){go(S.tab);return true}if(S.tab!=='start'){go('start');return true}return false};
 function printLijst(){if(window.Native&&Native.print)Native.print();else window.print()}
 function nativeGet(url){return new Promise((res,rej)=>{if(!(window.Native&&Native.get))return fetch(url).then(r=>r.json()).then(res,rej);const id='g'+Math.random().toString(36).slice(2,10);window[id]=st=>{delete window[id];const b=Native.take(id);if(st>=200&&st<300){try{res(JSON.parse(b))}catch(e){rej(e)}}else rej(new Error(b))};Native.get(id,url)})}
-function naarProject(){const q=S.q,s=sysOf(q);const p={id:'p'+Date.now(),naam:'',adres:'',pc:'',plaats:'',tel:'',status:'concept',ruimtes:[{naam:'Ruimte 1',m2:m2()}],sys:s.merk+' · '+s.naam,ral:q.ral,datum:''};projecten.push(p);LS.set('projecten',projecten);S.tab='projecten';S.view='proj';S.proj=p.id;render();window.scrollTo(0,0);toast('Project aangemaakt')}
+function naarProject(){const q=S.q,s=sysOf(q);const p={id:'p'+Date.now(),naam:'',adres:'',pc:'',plaats:'',tel:'',status:'concept',ruimtes:[{naam:'Ruimte 1',m2:m2()}],sys:s.merk+' · '+s.naam,ral:q.ral,datum:'',media:(q.media||[]).slice()};projecten.push(p);LS.set('projecten',projecten);S.tab='projecten';S.view='proj';S.proj=p.id;render();window.scrollTo(0,0);toast('Project aangemaakt')}
 
 /* ---------- PROJECTEN ---------- */
 function totM2(p){return Math.round((p.ruimtes||[]).reduce((a,r)=>a+(num(r.m2)||0),0)*10)/10}
@@ -543,6 +658,9 @@ function renderProj(){
  <div class="sec"><span>Ruimtes</span><span>totaal ${totM2(p)||0} m²</span></div>
  ${(p.ruimtes||[]).map((r,i)=>`<div class="grid2" style="grid-template-columns:1fr 110px 40px;align-items:center"><label class="fld"><small>Ruimte</small><input value="${esc(r.naam)}" onchange="curP().ruimtes[${i}].naam=this.value;LS.set('projecten',projecten);render()"></label><label class="fld"><small>m²</small><input inputmode="decimal" value="${esc(r.m2)}" onchange="curP().ruimtes[${i}].m2=this.value;LS.set('projecten',projecten);render()"></label><button class="chip" onclick="curP().ruimtes.splice(${i},1);LS.set('projecten',projecten);render()" aria-label="Verwijder">✕</button></div>`).join('')}
  <button class="btn" onclick="curP().ruimtes.push({naam:'Ruimte '+(curP().ruimtes.length+1),m2:''});LS.set('projecten',projecten);render()">+ Ruimte</button>
+ <div class="sec"><span>Foto's en video's</span></div>
+ ${mediaKnoppen('curP()')}
+ ${mediaLijst(p.media,'curP()')}
  ${p.sys?`<div class="info">Systeem: <b>${esc(p.sys)}</b>${p.ral?' · RAL '+p.ral:''}</div>`:''}
  <div class="sec"><span>Status</span></div><div class="chips">${['concept','offerte','gepland','klaar'].map(s=>`<button class="chip ${p.status===s?'on':''}" onclick="setP('status','${s}');render()">${s}</button>`).join('')}</div>
  <div class="btns" style="margin-top:22px"><button class="btn" onclick="if(confirmDel())delP()">Verwijder project</button></div></div>`;
