@@ -99,6 +99,16 @@ h2{font:400 19px/1.2 var(--mono);text-transform:uppercase;margin:18px 0 8px}
 .doc a{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border-radius:999px;padding:5px 11px 5px 5px;font:600 11.5px Manrope;text-decoration:none}
 .doc a i{width:20px;height:20px;border-radius:50%;background:var(--geel);display:grid;place-items:center;font-style:normal;font-size:10px}
 .search{width:100%;background:#fff;border:0;border-radius:999px;padding:11px 16px;margin-bottom:10px;outline:0}
+details.grp{background:#fff;border-radius:18px;margin-bottom:8px;overflow:hidden}
+details.grp summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 14px;min-height:56px}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary>div{flex:1;min-width:0}
+details.grp summary b{display:block;font:400 14px var(--mono);text-transform:uppercase}
+details.grp summary small{display:block;color:#777;font-size:12px;margin-top:2px}
+details.grp .chev{font-style:normal;font-size:18px;transition:transform .2s;line-height:1}
+details.grp[open] .chev{transform:rotate(180deg)}
+details.grp .grpin{padding:0 8px 8px}
+details.grp .grpin .card{background:var(--bg,#E8E8E8);margin-bottom:6px}
 details.brand{background:#fff;border-radius:18px;margin-bottom:8px;padding:2px 14px}
 details.brand summary{cursor:pointer;padding:12px 0;font:400 14px var(--mono);text-transform:uppercase;display:flex;justify-content:space-between;list-style:none}
 details.brand summary::-webkit-details-marker{display:none}
@@ -629,8 +639,7 @@ function renderQ(){
    <div class="note">${lijnM2(q)?`Rekenen met <b>${lijnM2(q).toLocaleString('nl-NL')} m²</b> lijnoppervlak.`:'Vul de lengte en breedte van de lijnen in.'} Belijning is altijd buitengeschikt.</div>`;
   if(q.type!=='Egaliseren'&&q.type!=='Stofbinder'){
   h+=`<div class="sec"><span>Merk / systeem</span><span>${opts.length} passend</span></div>
-  ${opts.length?opts.map(o=>{const r=sysRange(o);const t=r.v?`${fmm(r.min)}–${fmm(r.max)} mm`:`± ${fmm(r.def)} mm`;let fit='';const w=num(q.dikte);if(w&&!ZONDER_COATING.includes(o.type)){const rest=q.egal?w-1:w;fit=(rest+0.3>=r.min&&(q.egal||w-0.3<=r.max))?'<span class="pill">past</span>':'<span class="pill miss">te '+(r.max<rest?'dun':'dik')+'</span>'}
-   return `<button class="card" style="${q.sys===o.id?'outline:2.5px solid var(--ink)':''}" onclick="kiesSys('${o.id}')"><div><small>${o.merk} · ${o.type}${o.wg?' · watergedragen':''}${o.buiten==='ja'?' · ook buiten':o.buiten==='aflak'?' · buiten met PU-aflak':''}</small><b>${o.naam}</b><small>${o.lagen.length+(o.aflak?1:0)} lagen · ${o.glans} · ${t}</small></div>${q.sys===o.id?'<span class="pill k">gekozen</span>':fit}</button>`}).join(''):`<div class="note">Geen systeem voor deze ondergrond${buiten?' buiten':''} en dit type. Kies een ander type.</div>`}`;}
+  ${opts.length?groepSys(opts,q):`<div class="note">Geen systeem voor deze ondergrond${buiten?' buiten':''} en dit type. Kies een ander type.</div>`}`;}
   if(dp.egReq)h+=renderEgaline(q,dp);
   if(s&&s.type==='Stofbinder')h+=`<div class="sec"><span>Aantal lagen stofbinder</span></div><div class="chips">${[1,2,3].map(n=>`<button class="chip ${q.sbN===n?'on':''}" onclick="S.q.sbN=${n};render()">${n}×</button>`).join('')}</div>${s.cert?`<div class="note">${s.cert}</div>`:''}`;
   if(s&&!ZONDER_COATING.includes(s.type)||s&&s.type==='Belijning'){
@@ -648,6 +657,12 @@ function renderQ(){
  if(q.step===4) h+=renderResult();
  return h+'</div></div>';
 }
+function sysCard(o,q){const fmm=x=>(Math.round(x*10)/10).toLocaleString('nl-NL');const r=sysRange(o);const t=r.v?`${fmm(r.min)}–${fmm(r.max)} mm`:`± ${fmm(r.def)} mm`;let fit='';const w=num(q.dikte);if(w&&!ZONDER_COATING.includes(o.type)){const rest=q.egal?w-1:w;fit=(rest+0.3>=r.min&&(q.egal||w-0.3<=r.max))?'<span class="pill">past</span>':'<span class="pill miss">te '+(r.max<rest?'dun':'dik')+'</span>'}
+   return `<button class="card" style="${q.sys===o.id?'outline:2.5px solid var(--ink)':''}" onclick="kiesSys('${o.id}')"><div><small>${o.type}${o.wg?' · watergedragen':''}${o.buiten==='ja'?' · ook buiten':o.buiten==='aflak'?' · buiten met PU-aflak':''}</small><b>${o.naam}</b><small>${o.lagen.length+(o.aflak?1:0)} lagen · ${o.glans} · ${t}</small></div>${q.sys===o.id?'<span class="pill k">gekozen</span>':fit}</button>`}
+function groepSys(opts,q){const G={};opts.forEach(o=>{(G[o.merk]=G[o.merk]||[]).push(o)});const merken=Object.keys(G).sort((a,b)=>a.localeCompare(b,'nl'));q.openM=q.openM||[];
+ return merken.map(m=>{const L=G[m],gek=L.some(o=>o.id===q.sys),open=merken.length===1||gek||q.openM.includes(m);const types=[...new Set(L.map(o=>o.type))].join(' · ');
+  return `<details class="grp" ${open?'open':''} ontoggle="tglM(this,'${m.replace(/'/g,"\\'")}')"><summary><div><b>${esc(m)}</b><small>${L.length} systeem${L.length>1?'en':''} · ${esc(types)}</small></div>${gek?'<span class="pill k">gekozen</span>':''}<i class="chev">⌄</i></summary><div class="grpin">${L.map(o=>sysCard(o,q)).join('')}</div></details>`}).join('')}
+function tglM(el,m){const q=S.q;q.openM=q.openM||[];const i=q.openM.indexOf(m);if(el.open&&i<0)q.openM.push(m);if(!el.open&&i>=0)q.openM.splice(i,1)}
 function upd2(){const a=m2();$('#m2res').innerHTML=a?`Rekenen met <b>${a.toLocaleString('nl-NL')} m²</b>`:'Vul m² in of lengte × breedte.';$('#n2').disabled=!a}
 function kiesSys(id){const q=S.q;q.sys=id;const s=sysOf(q);if(s.kleuren&&q.ral&&!s.kleuren.includes(q.ral))q.ral=null;q.afw=s.glans.startsWith('hoog')||s.glans==='glans'?'Glans':s.glans==='zijdeglans'?'Zijdeglans':'Mat';if(aflakVan(s,q)){q.aflak=2;if(aflakVan(s,q).naam.includes('mat'))q.afw='Mat'}else q.aflak=0;if(s.geenKleur)q.ral=null;render()}
 function aflakVan(s,q){if(!s)return null;return q.binnen==='buiten'&&s.aflakBuiten?s.aflakBuiten:s.aflak}
