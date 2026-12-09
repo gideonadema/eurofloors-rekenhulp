@@ -1,0 +1,5 @@
+build/
+.gradle/
+*.p12
+local.properties
+app/src/main/assets/index.html

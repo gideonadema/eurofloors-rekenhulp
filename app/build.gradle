@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'nl.eurofloors.rekenhulp'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'nl.eurofloors.rekenhulp'
+        minSdk 26
+        targetSdk 34
+        versionCode = Integer.parseInt(System.getenv('GITHUB_RUN_NUMBER') ?: '1')
+        versionName = "1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KEYSTORE_PATH') ?: 'release.p12')
+            storePassword System.getenv('KEYSTORE_PASSWORD')
+            keyAlias 'eurofloors'
+            keyPassword System.getenv('KEYSTORE_PASSWORD')
+            storeType 'pkcs12'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('KEYSTORE_PASSWORD') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}

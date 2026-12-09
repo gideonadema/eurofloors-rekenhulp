@@ -66,7 +66,7 @@ h2{font:400 19px/1.2 var(--mono);text-transform:uppercase;margin:18px 0 8px}
 .thumbs img{width:76px;height:76px;object-fit:cover;border-radius:12px;border:2px solid transparent;cursor:pointer;flex:none}
 .thumbs img.on{border-color:var(--ink)}
 .sw{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.sw button{border:1px solid #0002;border-radius:10px;aspect-ratio:1;cursor:pointer;padding:0;position:relative}
+.sw button{display:block;width:100%;border:1px solid #0002;border-radius:10px;aspect-ratio:1;cursor:pointer;padding:0;position:relative}
 .sw button.on{outline:2.5px solid var(--ink);outline-offset:2px}
 .sw span{display:block;font:500 9px var(--mono);text-align:center;margin-top:2px}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border-radius:16px;overflow:hidden}
@@ -110,6 +110,39 @@ details.brand summary::-webkit-details-marker{display:none}
 #welkom .tl{font-size:15px;opacity:.7;margin-top:6px}
 #welkom button{margin-top:36px;display:inline-flex;align-items:center;gap:10px;border:1.4px solid #fff6;background:transparent;color:#fff;border-radius:999px;padding:7px 8px 7px 18px;font:500 12px var(--mono);text-transform:uppercase;cursor:pointer}
 #welkom button i{width:28px;height:28px;border-radius:50%;background:var(--geel);color:var(--ink);display:grid;place-items:center;font-style:normal}
+
+/* ---------- APP: opstartscherm + animaties (alleen in .app) ---------- */
+#splash{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .4s}
+#splash svg{height:40px;color:var(--geel)}
+#splash .nm{font:400 34px var(--mono);text-transform:uppercase;margin-top:18px;letter-spacing:.02em;line-height:1}
+#splash .tl{font-size:14px;opacity:.7;margin-top:8px}
+#splash .zone{position:relative;height:44px;width:200px;margin-top:40px}
+#splash .bar{position:absolute;left:40px;right:40px;top:20px;height:3px;background:#2a2a2a;border-radius:2px;overflow:hidden;animation:spOut .3s 2.05s forwards}
+#splash .bar i{display:block;height:100%;width:0;background:var(--geel);animation:spFill 2s cubic-bezier(.4,.1,.3,1) forwards}
+#splash button{position:absolute;left:50%;top:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;border:1.4px solid #fff6;background:transparent;color:#fff;border-radius:999px;padding:7px 8px 7px 18px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;opacity:0;pointer-events:none;animation:spIn 1.5s ease 2.3s forwards;cursor:pointer}
+#splash button i{width:28px;height:28px;border-radius:50%;background:var(--geel);color:var(--ink);display:grid;place-items:center;font-style:normal}
+#splash button:active{background:#ffffff1a}
+@keyframes spFill{to{width:100%}}@keyframes spOut{to{opacity:0}}@keyframes spIn{to{opacity:1;pointer-events:auto}}
+.app .big,.app .card,.app .cta,.app .btn,.app .chip,.app .tile,.app .fin button{transition:transform .12s ease}
+.app .big:active,.app .card:active,.app .cta:active,.app .btn:active,.app .chip:active,.app .tile:active,.app .fin button:active{transform:scale(.97)}
+.app .big .ar,.app .cta i,#splash button i{transition:transform .2s ease}
+.app .big:active .ar,.app .cta:active i,#splash button:active i{transform:translateX(4px)}
+.app .rise .big,.app .rise .card{animation:rise .42s cubic-bezier(.2,.7,.2,1) both}
+.app .rise .big.k{animation-delay:.08s}.app .rise .card{animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.app .slideL .qbody{animation:slL .3s cubic-bezier(.2,.7,.2,1) both}.app .slideR .qbody{animation:slR .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes slL{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}@keyframes slR{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.app .fade .pad{animation:fd .25s ease both}@keyframes fd{from{opacity:0}to{opacity:1}}
+.step i{position:relative;overflow:hidden}.step i.grow{background:var(--grijs)}
+.step i.grow::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;animation:grow .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.app .sw button.pop{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.82)}100%{transform:none}}
+.app .sw button.on{outline-color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,8px);background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px 9px 10px;font:500 12px var(--mono);text-transform:uppercase;display:flex;gap:9px;align-items:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;white-space:nowrap}
+#toast i{width:22px;height:22px;border-radius:50%;background:var(--geel);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:12px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.app *,.app *::after,#splash *{animation-duration:1ms!important;animation-delay:0s!important;transition:none!important}}
 .hide{display:none!important}
 .muted{color:#666;font-size:12.5px}
 .foot{font-size:11.5px;color:#666;margin-top:18px}
@@ -124,7 +157,14 @@ details.brand summary::-webkit-details-marker{display:none}
   <div class="tl">Vloercoating rekenhulp</div>
   <button id="verder">Klik verder <i>→</i></button>
 </div>
+<div id="splash" class="hide">
+  <svg viewBox="0 0 5 3"><g fill="currentColor"><rect x="0" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="0" width="1" height="2"/><rect x="3" y="1" width="2" height="1"/></g></svg>
+  <div class="nm">eurofloors</div>
+  <div class="tl">Vloercoating rekenhulp</div>
+  <div class="zone"><div class="bar"><i></i></div><button id="spVerder">Verder <i>→</i></button></div>
+</div>
 <div id="app"></div>
+<div id="toast"><i>✓</i><span></span></div>
 <nav class="nav noprint" id="nav"></nav>
 <script>
 const KENNIS=/*KENNIS*/;
@@ -215,6 +255,11 @@ const S={tab:'start',view:'home',q:null,proj:null};
 function newQ(){return {step:1,fotos:[],fi:0,ond:null,m2:'',lasL:'',lasB:'',type:null,sys:null,ral:null,afw:'Mat',aflak:2,antislip:false,quad:null,uFte:'',uZzp:'',render:null,fin:null};}
 
 const $=s=>document.querySelector(s);
+const APP=/eurofloorsApp/.test(navigator.userAgent)||!!window.Native;if(APP)document.documentElement.classList.add('app');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastT;function toast(msg){if(!APP)return;const t=$('#toast');t.querySelector('span').textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1500)}
+function countUp(el,to){if(!APP||RM||!el||to==null)return;const t0=performance.now(),D=600;const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);el.textContent=eur(to*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+let LASTKEY='',LASTSTEP=0,LASTPRICE=null,POP=null;
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const eur=v=>v==null||isNaN(v)?'€ —':'€ '+v.toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
@@ -233,7 +278,14 @@ function render(){
  else if(S.tab==='projecten') h=S.view==='proj'?renderProj():renderProjList();
  else if(S.tab==='prijzen') h=renderPrijzen();
  else h=renderKennis();
- $('#app').innerHTML=h;
+ const key=S.tab+'|'+S.view+'|'+(S.view==='proj'?S.proj:'');const st=S.q&&S.view==='q'?S.q.step:0;
+ const a=$('#app');a.classList.remove('rise','slideL','slideR','fade');
+ a.innerHTML=h;
+ if(APP){void a.offsetWidth;
+  if(key!==LASTKEY)a.classList.add(S.tab==='start'&&S.view==='home'?'rise':'fade');
+  else if(st&&st!==LASTSTEP)a.classList.add(st>LASTSTEP?'slideL':'slideR');}
+ if(st>LASTSTEP&&key===LASTKEY){const g=document.querySelectorAll('.step i')[st-1];if(g&&APP)g.classList.add('grow')}
+ LASTKEY=key;LASTSTEP=st;
  afterRender();
 }
 
@@ -255,7 +307,7 @@ function sysOf(q){return SYS.find(s=>s.id===q.sys)}
 
 function renderQ(){
  const q=S.q;
- let h=topbar(`<button class="back" onclick="qBack()">← Snel m²-prijs</button>`,q.step+'/4')+'<div class="pad">'+stepBar(q.step);
+ let h=topbar(`<button class="back" onclick="qBack()">← Snel m²-prijs</button>`,q.step+'/4')+'<div class="pad">'+stepBar(q.step)+'<div class="qbody">';
  if(q.step===1){
   h+=`<h1 style="font-size:21px">Fotografeer de vloer</h1><div class="sub">Maak 1 tot 5 foto's. Loop rustig de ruimte rond. De eerste foto gebruiken we voor de voor/na.</div>
   <div class="grid2" style="margin-top:14px">
@@ -294,7 +346,7 @@ function renderQ(){
   ${s&&!(q.ral||s.transparant)?'<div class="muted" style="margin-top:6px">Kies eerst een kleur.</div>':''}`;
  }
  if(q.step===4) h+=renderResult();
- return h+'</div>';
+ return h+'</div></div>';
 }
 function upd2(){const a=m2();$('#m2res').innerHTML=a?`Rekenen met <b>${a.toLocaleString('nl-NL')} m²</b>`:'Vul m² in of lengte × breedte.';$('#n2').disabled=!a}
 function kiesSys(id){const q=S.q;q.sys=id;const s=sysOf(q);if(s.kleuren&&q.ral&&!s.kleuren.includes(q.ral))q.ral=null;q.afw=s.glans.startsWith('hoog')||s.glans==='glans'?'Glans':s.glans==='zijdeglans'?'Zijdeglans':'Mat';if(s.aflak){q.aflak=2;if(s.aflak.naam.includes('mat'))q.afw='Mat'}else q.aflak=0;render()}
@@ -304,7 +356,7 @@ function renderKleur(s){
  const lijst=s.kleuren;
  const toon=lijst||[];
  return `<div class="sec"><span>Kleur · ${esc(s.kl)}</span></div>
- ${lijst?`<div class="sw">${toon.map(r=>`<div><button class="${q.ral===r?'on':''}" style="background:${RAL[r]||'#ccc'}" onclick="S.q.ral=${r};render()" aria-label="RAL ${r}"></button><span>${r}</span></div>`).join('')}</div>`:
+ ${lijst?`<div class="sw">${toon.map(r=>`<div><button class="${q.ral===r?'on'+(POP===r?' pop':''):''}" style="background:${RAL[r]||'#ccc'}" onclick="POP=${r};S.q.ral=${r};render();POP=null" aria-label="RAL ${r}"></button><span>${r}</span></div>`).join('')}</div>`:
  `<label class="fld row"><div style="flex:1"><small>RAL-kleur (navragen bij leverancier)</small><select onchange="S.q.ral=+this.value||null;render()"><option value="">Kies RAL…</option>${ALLE_RAL.map(r=>`<option value="${r}" ${q.ral===r?'selected':''}>RAL ${r}</option>`).join('')}</select></div>${q.ral?`<span style="width:34px;height:34px;border-radius:10px;background:${RAL[q.ral]}"></span>`:''}</label>
  <div class="muted">Geen vaste kleurenlijst bekend voor dit systeem. Kleur navragen bij de leverancier.</div>`}
  ${q.ral?`<div style="margin-top:8px;font-size:13px">Gekozen: <b>RAL ${q.ral}</b> <span class="muted">· kleur op scherm is een benadering</span></div>`:''}`;
@@ -351,7 +403,7 @@ function bereken(q){
 /* ---------- resultaat ---------- */
 function renderResult(){
  const q=S.q,s=sysOf(q),r=bereken(q);
- const titel=`${s.merk} · ${s.naam}`;
+ const titel=`${s.merk} · ${s.naam}`;S._kp=r.verkoopIn;
  let h=`<h1 style="font-size:21px">Eindresultaat</h1><div class="sub">${esc(titel)}${q.ral?' · RAL '+q.ral:''} · ${q.afw}${s.aflak?' · '+(q.aflak?q.aflak+'× aflak':'geen aflak'):''}</div>`;
  if(q.fotos[q.fi]){
   if(!q.quad){h+=`<div class="sec"><span>Sleep de 4 gele punten naar de hoeken van de vloer</span></div><div class="mark" id="mark"><canvas id="mk"></canvas></div><div class="muted" style="margin-top:6px">Alleen het gele vlak wordt aangepast. Muren, deur en spullen blijven hetzelfde.</div><button class="cta" onclick="gebruikVlak()"><span>Gebruik dit vlak</span><i>✦</i></button>`}
@@ -368,11 +420,11 @@ function renderResult(){
  <div class="muted" style="margin-top:6px">Rollers: 1 nieuwe roller per laag per ± 45 m², plus 1 mini-roller per laag. Handgereedschap en diamantschijven tellen niet mee.</div>
  <h2>Arbeid</h2><div class="grid2"><label class="fld"><small>Uren eigen FTE</small><input inputmode="decimal" value="${esc(q.uFte)}" placeholder="0" onchange="S.q.uFte=this.value;render()"></label><label class="fld"><small>Uren inleen zzp</small><input inputmode="decimal" value="${esc(q.uZzp)}" placeholder="0" onchange="S.q.uZzp=this.value;render()"></label></div>
  <label class="fld"><small>Opslag op materiaal (%)</small><input inputmode="decimal" value="${esc(opslagMat??'')}" placeholder="vul in" onchange="opslagMat=this.value===''?null:this.value;LS.set('opslagMat',opslagMat);render()"></label>
- <div class="tot"><small>Klantprijs incl. 21% btw</small><div class="p">${eur(r.verkoopIn)}</div><div style="font-size:13px;margin:4px 0 8px">${r.verkoopIn!=null?eur(r.verkoopIn/r.a)+' per m²':'nog niet compleet'}</div>
+ <div class="tot"><small>Klantprijs incl. 21% btw</small><div class="p" id="kp">${eur(r.verkoopIn)}</div><div style="font-size:13px;margin:4px 0 8px">${r.verkoopIn!=null?eur(r.verkoopIn/r.a)+' per m²':'nog niet compleet'}</div>
  <div class="ln"><span>Materiaal (kostprijs)</span><b>${r.mis.length?'onvolledig':eur(r.matK)}</b></div><div class="ln"><span>Benodigdheden (kostprijs)</span><b>${eur(r.benK)}</b></div><div class="ln"><span>Arbeid kost / verkoop</span><b>${eur(r.arbK)} / ${eur(r.arbV)}</b></div></div>
  ${r.mis.length?`<div class="note"><b>${r.mis.length} artikel${r.mis.length>1?'en':''} zonder prijs.</b> Vul ze in bij Prijzen: ${esc([...new Set(r.mis)].join(', '))}.</div>`:''}
  ${r.ops==null?'<div class="note">Vul de opslag op materiaal in.</div>':''}${r.urenLeeg?'<div class="note">Vul het aantal uren in.</div>':''}
- <div class="btns noprint"><button class="btn" onclick="window.print()">Materiaallijst PDF</button><button class="btn k" onclick="naarProject()">Maak project →</button></div>
+ <div class="btns noprint"><button class="btn" onclick="printLijst()">Materiaallijst PDF</button><button class="btn k" onclick="naarProject()">Maak project →</button></div>
  <div class="foot">Verbruik volgens de TM-bladen van de fabrikant (zie Kennis), zonder snijverlies.</div>`;
  return h;
 }
@@ -385,6 +437,7 @@ function afterRender(){
   loadImg(q.fotos[q.fi]).then(img=>{IMG=img;if(!q.quad)setupMark(img);else drawBA(img)});
  }
  if(S.tab==='projecten'&&S.view==='proj')geoForStreet();
+ if(S.tab==='start'&&S.view==='q'&&q&&q.step===4){if(S._kp!=null&&S._kp!==LASTPRICE)countUp($('#kp'),S._kp);LASTPRICE=S._kp}else LASTPRICE=null;
 }
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=src})}
 function fitSize(img,max=1200){const s=Math.min(1,max/Math.max(img.width,img.height));return[Math.round(img.width*s),Math.round(img.height*s)]}
@@ -440,10 +493,13 @@ function drawBA(img){
  c0.width=w;c0.height=h;c0.getContext('2d').drawImage(img,0,0,w,h);
  const after=drawAfter(img,w,h);S.q.render=after;
  c1.width=w;c1.height=h;c1.getContext('2d').drawImage(after,0,0);
- const ba=$('#ba'),aft=$('#aft'),hdl=$('#hdl'),knob=$('#knob');
+ const ba=$('#ba'),aft=$('#aft'),hdl=$('#hdl'),knob=$('#knob');let drag=false;
  const set=f=>{f=Math.max(0,Math.min(1,f));aft.style.clipPath=`inset(0 0 0 ${f*100}%)`;hdl.style.left=knob.style.left=f*100+'%'};
  const sync=()=>{c1.style.width=c0.getBoundingClientRect().width+'px'};sync();set(.5);
- let drag=false;const mv=e=>{if(!drag)return;const b=ba.getBoundingClientRect();set(((e.touches?e.touches[0].clientX:e.clientX)-b.left)/b.width)};
+ if(APP&&!RM&&!S.q._swept){S.q._swept=1;const kf=[[0,.5],[450,.06],[1150,.94],[1600,.5]];let t0;
+  const an=n=>{if(drag||!document.body.contains(ba))return;t0=t0??n;const e=n-t0;let k=kf.findIndex(x=>x[0]>e);if(k<0){set(.5);return}const[a0,v0]=kf[k-1],[a1,v1]=kf[k];const u=(e-a0)/(a1-a0),s2=u*u*(3-2*u);set(v0+(v1-v0)*s2);requestAnimationFrame(an)};
+  setTimeout(()=>requestAnimationFrame(an),350)}
+ const mv=e=>{if(!drag)return;const b=ba.getBoundingClientRect();set(((e.touches?e.touches[0].clientX:e.clientX)-b.left)/b.width)};
  ba.onpointerdown=e=>{drag=true;mv(e)};window.onpointermove=mv;window.onpointerup=()=>drag=false;window.onresize=sync;
 }
 function combo(){ // naast elkaar voor delen
@@ -451,11 +507,14 @@ function combo(){ // naast elkaar voor delen
  x.fillStyle='#0b0b0b';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,w,h);x.drawImage(a,w+20,0);
  x.fillStyle='#fff';x.font=`500 ${Math.round(h/22)}px "IBM Plex Mono",monospace`;x.fillText('VOOR',20,h+55);x.fillStyle='#fff96e';
  const s=sysOf(S.q);x.fillText(('NA · '+s.merk+(S.q.ral?' · RAL '+S.q.ral:'')+' · '+S.q.afw).toUpperCase(),w+40,h+55);return c}
-function downloadBeeld(){const c=combo();if(!c)return;const a=document.createElement('a');a.download='voor-na.jpg';a.href=c.toDataURL('image/jpeg',.9);a.click()}
-async function deelBeeld(){const c=combo();if(!c)return;const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const f=new File([blob],'voor-na.jpg',{type:'image/jpeg'});
+function downloadBeeld(){const c=combo();if(!c)return;if(window.Native&&Native.saveImage){Native.saveImage(c.toDataURL('image/jpeg',.9).split(',')[1]);return}const a=document.createElement('a');a.download='voor-na.jpg';a.href=c.toDataURL('image/jpeg',.9);a.click()}
+async function deelBeeld(){const c=combo();if(!c)return;if(window.Native&&Native.shareImage){Native.shareImage(c.toDataURL('image/jpeg',.9).split(',')[1],'Zo kan uw vloer eruitzien (impressie).');return}const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));const f=new File([blob],'voor-na.jpg',{type:'image/jpeg'});
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Voor en na',text:'Zo kan uw vloer eruitzien (impressie).'})}catch(e){}}else downloadBeeld()}
 function addFotos(files){const q=S.q;[...files].slice(0,5-q.fotos.length).forEach(f=>{const rd=new FileReader();rd.onload=e=>{loadImg(e.target.result).then(img=>{const[w,h]=fitSize(img,1400);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);q.fotos.push(c.toDataURL('image/jpeg',.85));render()})};rd.readAsDataURL(f)})}
-function naarProject(){const q=S.q,s=sysOf(q);const p={id:'p'+Date.now(),naam:'',adres:'',pc:'',plaats:'',tel:'',status:'concept',ruimtes:[{naam:'Ruimte 1',m2:m2()}],sys:s.merk+' · '+s.naam,ral:q.ral,datum:''};projecten.push(p);LS.set('projecten',projecten);S.tab='projecten';S.view='proj';S.proj=p.id;render();window.scrollTo(0,0)}
+window.appBack=function(){if(!$('#splash').classList.contains('hide'))return false;if(S.tab==='start'&&S.view==='q'){qBack();return true}if(S.view!=='home'){go(S.tab);return true}if(S.tab!=='start'){go('start');return true}return false};
+function printLijst(){if(window.Native&&Native.print)Native.print();else window.print()}
+function nativeGet(url){return new Promise((res,rej)=>{if(!(window.Native&&Native.get))return fetch(url).then(r=>r.json()).then(res,rej);const id='g'+Math.random().toString(36).slice(2,10);window[id]=st=>{delete window[id];const b=Native.take(id);if(st>=200&&st<300){try{res(JSON.parse(b))}catch(e){rej(e)}}else rej(new Error(b))};Native.get(id,url)})}
+function naarProject(){const q=S.q,s=sysOf(q);const p={id:'p'+Date.now(),naam:'',adres:'',pc:'',plaats:'',tel:'',status:'concept',ruimtes:[{naam:'Ruimte 1',m2:m2()}],sys:s.merk+' · '+s.naam,ral:q.ral,datum:''};projecten.push(p);LS.set('projecten',projecten);S.tab='projecten';S.view='proj';S.proj=p.id;render();window.scrollTo(0,0);toast('Project aangemaakt')}
 
 /* ---------- PROJECTEN ---------- */
 function totM2(p){return Math.round((p.ruimtes||[]).reduce((a,r)=>a+(num(r.m2)||0),0)*10)/10}
@@ -466,7 +525,7 @@ function renderProjList(){
 function nieuwProject(){const p={id:'p'+Date.now(),naam:'',adres:'',pc:'',plaats:'',tel:'',status:'concept',ruimtes:[{naam:'Ruimte 1',m2:''}],datum:''};projecten.push(p);LS.set('projecten',projecten);S.tab='projecten';S.view='proj';S.proj=p.id;render();window.scrollTo(0,0)}
 function openProj(id){S.tab='projecten';S.view='proj';S.proj=id;render();window.scrollTo(0,0)}
 function curP(){return projecten.find(p=>p.id===S.proj)}
-function setP(k,v){const p=curP();p[k]=v;LS.set('projecten',projecten)}
+function setP(k,v){const p=curP();p[k]=v;LS.set('projecten',projecten);toast('Opgeslagen')}
 function adresStr(p){return [p.adres,[p.pc,p.plaats].filter(Boolean).join(' ')].filter(Boolean).join(', ')}
 function renderProj(){
  const p=curP();if(!p)return renderProjList();
@@ -491,18 +550,18 @@ function renderProj(){
 function confirmDel(){return window.confirm('Project verwijderen?')}
 function delP(){projecten=projecten.filter(p=>p.id!==S.proj);LS.set('projecten',projecten);go('projecten')}
 async function geoForStreet(){const p=curP();if(!p||p.ll||!adresStr(p))return;
- try{const r=await fetch('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fq=type:adres&q='+encodeURIComponent(adresStr(p)));const j=await r.json();const d=j.response.docs[0];if(d&&d.centroide_ll){const m=d.centroide_ll.match(/POINT\(([\d.]+) ([\d.]+)\)/);if(m){p.ll=[+m[1],+m[2]];LS.set('projecten',projecten);const b=$('#svbtn');if(b)b.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.ll[1]},${p.ll[0]}`;const n=$('#svnote');if(n)n.textContent='Street View opent direct op het adres ('+d.weergavenaam+').'}}else{const n=$('#svnote');if(n)n.textContent='Adres niet gevonden. Street View opent Google Maps met het adres.'}}catch(e){const n=$('#svnote');if(n)n.textContent='Adres opzoeken lukt nu niet. Street View opent Google Maps met het adres.'}}
+ try{const j=await nativeGet('https://api.pdok.nl/bzk/locatieserver/search/v3_1/free?rows=1&fq=type:adres&q='+encodeURIComponent(adresStr(p)));const d=j.response.docs[0];if(d&&d.centroide_ll){const m=d.centroide_ll.match(/POINT\(([\d.]+) ([\d.]+)\)/);if(m){p.ll=[+m[1],+m[2]];LS.set('projecten',projecten);const b=$('#svbtn');if(b)b.href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${p.ll[1]},${p.ll[0]}`;const n=$('#svnote');if(n)n.textContent='Street View opent direct op het adres ('+d.weergavenaam+').'}}else{const n=$('#svnote');if(n)n.textContent='Adres niet gevonden. Street View opent Google Maps met het adres.'}}catch(e){const n=$('#svnote');if(n)n.textContent='Adres opzoeken lukt nu niet. Street View opent Google Maps met het adres.'}}
 
 /* ---------- PRIJZEN ---------- */
 function renderPrijzen(){
  const merken=[...new Set(Object.values(P).map(p=>p.m))].filter(m=>m!=='Zand');
  let h=brandTop()+`<div class="pad"><h1>Prijzen</h1><div class="sub">Jouw inkoopprijzen excl. btw. Leeg = nog geen prijs. Alles wordt alleen op dit apparaat bewaard.</div>
- <div class="sec"><span>Korting per leverancier</span></div>`+merken.map(m=>`<div class="prow"><span>${esc(m)}</span><input inputmode="decimal" placeholder="— %" value="${esc(korting[m]??'')}" onchange="korting['${m}']=this.value;LS.set('korting',korting)"></div>`).join('')+
- `<div class="sec"><span>Manuren (excl. btw)</span></div>`+[['fteK','Eigen FTE · kostprijs'],['fteV','Eigen FTE · verkoopprijs'],['zzpK','Inleen zzp · kostprijs'],['zzpV','Inleen zzp · verkoopprijs']].map(([k,l])=>`<div class="prow"><span>${l}</span><input inputmode="decimal" value="${esc(uren[k])}" onchange="uren['${k}']=num(this.value);LS.set('uren',uren)"></div>`).join('')+
+ <div class="sec"><span>Korting per leverancier</span></div>`+merken.map(m=>`<div class="prow"><span>${esc(m)}</span><input inputmode="decimal" placeholder="— %" value="${esc(korting[m]??'')}" onchange="korting['${m}']=this.value;LS.set('korting',korting);toast('Opgeslagen')"></div>`).join('')+
+ `<div class="sec"><span>Manuren (excl. btw)</span></div>`+[['fteK','Eigen FTE · kostprijs'],['fteV','Eigen FTE · verkoopprijs'],['zzpK','Inleen zzp · kostprijs'],['zzpV','Inleen zzp · verkoopprijs']].map(([k,l])=>`<div class="prow"><span>${l}</span><input inputmode="decimal" value="${esc(uren[k])}" onchange="uren['${k}']=num(this.value);LS.set('uren',uren);toast('Opgeslagen')"></div>`).join('')+
  `<div class="sec"><span>Coatings per verpakking</span></div>`;
  Object.entries(P).forEach(([id,p])=>{const sizes=p.pk||['kg'];sizes.forEach(sz=>{const key=prijsKey(id,sz);const web=id==='zand'?WEBPRIJS.zand:null;
-  h+=`<div class="prow"><span>${esc(p.n)}<small>${sz==='kg'?'prijs per kg':'verpakking '+(+sz).toLocaleString('nl-NL')+' kg'}${web?' · web '+eur(web.p)+' ('+esc(web.bron)+')':' · geen webprijs gevonden'}</small></span><input inputmode="decimal" placeholder="€ —" value="${esc(prijzen[key]??'')}" onchange="prijzen['${key}']=this.value;LS.set('prijzen',prijzen)"></div>`})});
- h+=`<div class="sec"><span>Benodigdheden per stuk</span></div>`+Object.entries(GEREEDSCHAP).map(([k,g])=>`<div class="prow"><span>${esc(g.n)}<small>${g.web!=null?'web '+eur(g.web)+' ('+esc(g.bron)+')':'groothandelsprijs nodig'}</small></span><input inputmode="decimal" placeholder="€ —" value="${esc(prijzen['g.'+k]??'')}" onchange="prijzen['g.${k}']=this.value;LS.set('prijzen',prijzen)"></div>`).join('')+
+  h+=`<div class="prow"><span>${esc(p.n)}<small>${sz==='kg'?'prijs per kg':'verpakking '+(+sz).toLocaleString('nl-NL')+' kg'}${web?' · web '+eur(web.p)+' ('+esc(web.bron)+')':' · geen webprijs gevonden'}</small></span><input inputmode="decimal" placeholder="€ —" value="${esc(prijzen[key]??'')}" onchange="prijzen['${key}']=this.value;LS.set('prijzen',prijzen);toast('Opgeslagen')"></div>`})});
+ h+=`<div class="sec"><span>Benodigdheden per stuk</span></div>`+Object.entries(GEREEDSCHAP).map(([k,g])=>`<div class="prow"><span>${esc(g.n)}<small>${g.web!=null?'web '+eur(g.web)+' ('+esc(g.bron)+')':'groothandelsprijs nodig'}</small></span><input inputmode="decimal" placeholder="€ —" value="${esc(prijzen['g.'+k]??'')}" onchange="prijzen['g.${k}']=this.value;LS.set('prijzen',prijzen);toast('Opgeslagen')"></div>`).join('')+
  `<div class="foot">Webprijzen zijn consumentenprijzen incl. btw en dienen alleen als richtpunt. Vul je eigen inkoopprijs in.</div></div>`;
  return h;
 }
@@ -523,7 +582,9 @@ function kennisList(){
 }
 
 /* ---------- start ---------- */
-(function(){const w=$('#welkom');if(!sessionStorage.getItem('vl.welkom')){w.classList.remove('hide')}
+(function(){const w=$('#welkom');
+ if(APP){const sp=$('#splash');sp.classList.remove('hide');$('#spVerder').onclick=()=>{sp.style.opacity=0;LASTKEY='';render();setTimeout(()=>sp.classList.add('hide'),400)};render();return}
+ if(!sessionStorage.getItem('vl.welkom')){w.classList.remove('hide')}
  $('#verder').onclick=()=>{sessionStorage.setItem('vl.welkom','1');w.style.opacity=0;setTimeout(()=>w.classList.add('hide'),350)};render()})();
 </script>
 </body>
